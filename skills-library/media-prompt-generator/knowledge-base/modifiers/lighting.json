@@ -1,0 +1,10 @@
+{
+  "lighting_types": {
+    "natural": ["natural light", "sunlight", "moonlight", "golden hour", "overcast"],
+    "artificial": ["studio lighting", "neon light", "candlelight", "flashlight", "softbox"],
+    "cinematic": ["rembrandt lighting", "chiaroscuro", "volumetric lighting", "god rays", "rim light"]
+  },
+  "directions": ["45 degree side light", "top light", "backlight", "rim light", "front light"],
+  "color_temperature": ["3200K warm gold", "5600K neutral", "6500K cool white", "cold blue", "warm orange"],
+  "contrast": ["high contrast", "low contrast", "medium contrast", "silhouette"]
+}

@@ -1,0 +1,8 @@
+=== English Prompt (AI Optimized) ===
+Static shot, slow motion, standard physics, urban drama style. Short-haired woman with no accessories, wearing dark teal casual clothing, holding a sharp long sword, slowly walking up to the edge of a high cliff that overlooks a sprawling modern neon-lit urban cityscape below, then pauses to gaze steadily into the far distance. High-contrast dramatic lighting: warm pink and electric purple neon glows spill up from the city below, soft orange fire flickers from distant street blazes, cool pale blue ambient accent light illuminates the side of the woman's face and the blade of the sword. Hyper-realistic detailed skin texture, tense yet graceful cinematic atmosphere, sharp 4K resolution, film grain effect.
+
+=== 中文提示词 (精简版/Director's Cut) ===
+固定机位慢镜头，符合真实物理运动规律，都市剧美学风格。未佩戴任何配饰的短发女子身着深湖青色休闲装，手持一柄锋利长剑，缓步走到高耸的悬崖边缘，崖下是铺展延伸、霓虹密布的现代化都市全景。她停下脚步，定定望向远方。画面采用高对比度戏剧布光：暖粉与电光紫色的霓虹辉光从城市向上晕染，远处街头火情跃动着柔橙色火光，冷调浅蓝环境侧光恰好打亮女子半侧脸颊与剑身。超写实细腻皮肤纹理，紧绷又舒展的电影感氛围，4K超清锐度，搭配细腻胶片颗粒质感。
+
+=== 中文技术参数 (详细版) ===
+导演说明：本次创作严格遵循6棱镜配置要求落地：1. 镜头：采用固定静态镜头，完整记录女子持剑走上悬崖、驻足凝望远方的全流程动作，保证画面稳定感，突出人物主体的表现力；2. 灯光：采用要求的高对比戏剧化打光，融合都市下方的彩色霓虹溢光、远处火源的暖橙闪烁光、冷调环境轮廓光三类光源，强化人物、剑身与背景的层次对比，适配都市剧情片的风格定位；3. 物理规则：采用标准物理设定，保证人物行走时衣料摆动、剑身晃动的效果真实自然，符合现实逻辑；4. 播放速度：全程采用慢动作处理，放大动作细节，烘托沉静肃穆的情绪；5. 氛围：打造都市武侠的独特冲突感氛围，将武侠持剑的传统意象与霓虹现代都市背景结合，兼具优雅感与戏剧张力；同时保留要求的真实皮肤质感，整体画面质感贴合院线电影级标准。

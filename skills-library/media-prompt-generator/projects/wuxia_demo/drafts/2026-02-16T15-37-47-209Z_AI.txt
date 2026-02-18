@@ -1,0 +1,8 @@
+=== English Prompt (AI Optimized) ===
+Static wide shot, short dark-haired woman wearing a flowing dark green traditional qingyi robe, holding a sharp ancient long sword, standing at the edge of a high cliff overlooking a sprawling neon-lit modern urban metropolis below, soft gentle smile on her face, gazing calmly at the far horizon, realistic hyper-detailed skin texture, high-contrast dramatic lighting with bright pink and blue neon glow radiating up from the city, warm flickering firelight accents from small campfires at the cliff edge, cool icy blue ambient light filling the night sky, standard real-world physics, slow motion capture of her hair and robe hem softly blowing in the cool night breeze, no extra accessories, ethereal dreamlike yet gritty atmosphere blending wuxia elegance with cyberpunk urban edge, cinematic 4K resolution, sharp details
+
+=== 中文提示词 (精简版/Director's Cut) ===
+静态广角镜头。无多余配饰的深色短发女子，身着飘逸深绿传统青衣，手持锋利古朴长剑，伫立在高耸悬崖边缘，俯瞰下方霓虹错落的广袤现代都市。她面带柔和浅笑，目光平静落向远方天际。高反差戏剧打光：城市向上晕染明丽粉蓝霓虹光晕，崖边小堆篝火的暖调闪烁火光轻扫她的轮廓，冷冽冰蓝色环境光铺满整片夜空。慢镜头捕捉她的发丝与袍摆在凉夜微风中轻轻飘动。超写实细腻皮肤纹理，遵循真实物理规则，兼具武侠飘逸感与赛博朋克粗粝感的空灵氛围，4K电影级锐利画质。
+
+=== 中文技术参数 (详细版) ===
+导演手记：本次创作严格遵循6棱镜配置要求执行：1. 镜头（S）：采用静态固定广角镜头，完整呈现女子伫立悬崖俯瞰都市的全景画面，无额外镜头运动，聚焦人物状态表达；2. 打光（T）：使用要求的高对比度戏剧光，以下方都市溢出的粉蓝霓虹、悬崖边的暖调篝火、夜空的冷调环境光三类光源碰撞，强化人物轮廓与氛围反差；3. 物理（P）：采用标准现实物理规则，仅呈现衣摆、发丝被夜风自然吹动的效果，无违背常识的夸张表现；4. 速度（E）：全程使用慢动作拍摄，放大女子微笑凝望、衣袂飘动的细腻瞬间，拉长情绪表达的氛围感；5. 氛围（A）：打造武侠古典感与赛博都市感碰撞的空灵疏离氛围，兼具侠客的从容淡然与现代都市的冷冽质感；6. 人物层面结合给定的短黑发、无配饰的基础设定，搭配青衣长剑的动作要求，背景融合现代都市环境设定，保证视觉效果统一协调。

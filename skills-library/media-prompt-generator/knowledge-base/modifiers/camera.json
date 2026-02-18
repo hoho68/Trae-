@@ -1,0 +1,15 @@
+{
+  "movements": [
+    "static shot",
+    "slow pan right",
+    "slow pan left",
+    "dolly zoom",
+    "tracking shot",
+    "handheld camera",
+    "drone view",
+    "close-up",
+    "extreme close-up",
+    "medium shot",
+    "wide angle"
+  ]
+}

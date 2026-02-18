@@ -1,0 +1,10 @@
+{
+  "name": "Unknown",
+  "description": "A generic character",
+  "anchors": {
+    "clothing": "casual wear",
+    "hair": "short hair",
+    "accessories": "none"
+  },
+  "reference_images": []
+}

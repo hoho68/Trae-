@@ -1,0 +1,5 @@
+=== English Prompt (AI Optimized) ===
+Static wide shot, natural light, standard real-world physics, normal playback speed, urban drama style. A young woman with short hair, wearing casual cyan clothing, no accessories, holding a sharp traditional sword, running quickly through a lush tropical rainforest exhibit inside a modern urban botanical garden, realistic detailed skin texture, tense adventurous immersive atmosphere, smooth natural motion, no visual artifacts, highly realistic
+
+=== 中文提示词参考 ===
+导演说明（6棱镜配置应用）：1. 镜头（S）：采用固定静态广角镜头拍摄，稳定聚焦人物主体，完整呈现其在场景中的奔跑动线；2. 光线（T）：使用穿过植物园天顶的自然环境光，光线效果柔和写实，符合要求的自然光偏好；3. 物理（P）：遵循标准现实物理规则，人物奔跑的肢体动作、衣料晃动、周边草木的摆动均符合真实物理逻辑；4. 速率（E）：整体画面为正常播放速度，真实还原人物奔跑的节奏；5. 氛围（A）：打造紧张带感的冒险氛围，搭配都市写实质感，契合urban drama的模板风格；6. 内容适配：融合用户要求的核心动作（青衣女子持宝剑在雨林奔走）、人物锚点（短发、休闲服饰、无配饰）、环境要求（现代都市场景，本次设定为都市内的植物园雨林展区适配雨林设定），额外添加写实皮肤纹理要求提升画面真实度

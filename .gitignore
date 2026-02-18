@@ -1,0 +1,44 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+configs/.env
+configs/.env.local
+
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+packages/*/dist/
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+.DS_Store
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Runtime data
+.trae/
+
+# Test coverage
+coverage/
+
+# Optional npm cache
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Temporary files
+tmp/
+temp/

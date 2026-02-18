@@ -1,0 +1,15 @@
+=== English Prompt ===
+[Subject]: A generic character, casual wear, short hair, none.
+[Action]: 一个青衣少女。手持一柄宝剑。站在悬崖边。凝望远方。
+[Environment]: Modern urban setting, realistic skin texture.
+[Tech]: 35mm or 50mm lens, medium shot, moonlight, reflection on wet surface, muscle compression on contact, 1.0x.
+
+=== 中文提示词参考 ===
+[主体]: A generic character (包含: casual wear, short hair, none)
+[动作]: 一个青衣少女。手持一柄宝剑。站在悬崖边。凝望远方。
+[环境]: 现代都市背景，真实的皮肤质感
+[技术参数]: 
+  - 运镜: 35mm or 50mm lens, medium shot
+  - 光影: moonlight
+  - 物理: reflection on wet surface, muscle compression on contact
+  - 速度: 1.0x (正常速度)

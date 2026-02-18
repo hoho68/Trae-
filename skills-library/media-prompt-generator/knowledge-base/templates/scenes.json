@@ -1,0 +1,30 @@
+{
+  "urban_drama": {
+    "lighting": { "direction": "45 degree side light", "type": "natural light + softbox fill", "temp": "5500K-6000K", "contrast": "medium" },
+    "camera": "35mm or 50mm lens, medium shot",
+    "physics": ["hair gently moving", "fabric settling"],
+    "desc": "Modern urban setting, realistic skin texture",
+    "desc_cn": "现代都市背景，真实的皮肤质感"
+  },
+  "wuxia": {
+    "lighting": { "direction": "top light + side light", "type": "natural light", "temp": "warm gold (dusk) or cool blue (night)", "contrast": "high" },
+    "camera": "wide angle, dynamic movement",
+    "physics": ["long robes flowing in wind", "hair ribbons fluttering", "dust rising from ground"],
+    "desc": "Ancient martial arts atmosphere, dramatic lighting",
+    "desc_cn": "古代武侠氛围，戏剧性光影"
+  },
+  "luxury_ad": {
+    "lighting": { "direction": "ring light or soft side light", "type": "studio lighting", "temp": "cool white with warm accent", "contrast": "low" },
+    "camera": "macro lens, slow smooth movement",
+    "physics": ["perfect liquid simulation", "slow motion fabric flow"],
+    "desc": "High-end commercial look, clean background, premium texture",
+    "desc_cn": "高端商业广告质感，干净的背景，高级纹理"
+  },
+  "horror": {
+    "lighting": { "direction": "bottom light or extreme side light", "type": "single source", "temp": "cold blue or pale white", "contrast": "extreme high" },
+    "camera": "dutch angle, handheld shaking",
+    "physics": ["flickering shadows", "fog drifting"],
+    "desc": "Suspenseful atmosphere, unsettling composition",
+    "desc_cn": "悬疑氛围，令人不安的构图"
+  }
+}

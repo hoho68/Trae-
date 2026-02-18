@@ -1,0 +1,55 @@
+# 版本控制
+.git
+.gitignore
+.gitattributes
+
+# 依赖
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+
+# 开发工具
+.vscode
+.idea
+*.swp
+*.swo
+*.swn
+.DS_Store
+.eslintcache
+
+# 构建输出（会在 Docker 中重新生成）
+packages/*/dist
+coverage
+*.tsbuildinfo
+
+# 文档
+*.md
+docs/
+
+# 测试（可选：如果不想在生产容器中包含）
+**/__tests__
+**/*.test.ts
+
+# 环境
+.env
+.env.local
+.env.*.local
+
+# 临时文件
+tmp/
+temp/
+logs/
+.trae/
+
+# 其他
+.github/
+scripts/
+drafts/
+skills-library/
+public_article_output.txt
+test_output.txt
+wechat_output.json
+MyObsidianVault/
+jest.config.js

@@ -1,0 +1,48 @@
+{
+  "templates": [
+    {
+      "id": "discovered",
+      "text": "已发现内容：${platform} ${contentId} 主题：${topic}"
+    },
+    {
+      "id": "extracted",
+      "text": "已抽取：${platform} ${contentId} 链接：${url} 作者：${author}"
+    },
+    {
+      "id": "rewritten",
+      "text": "已仿写：${platform} ${contentId} 风格：${style} 负责人：${owner}"
+    },
+    {
+      "id": "scheduled",
+      "text": "已排期：${platform} ${contentId} 时段：${slot} 队列：${queuePos}"
+    },
+    {
+      "id": "published_success",
+      "text": "发布成功：${platform} 内容 ${contentId} 已发布，链接：${url}"
+    },
+    {
+      "id": "published_failed",
+      "text": "发布失败：${platform} 内容 ${contentId}，原因：${reason} 重试：${retry}"
+    },
+    {
+      "id": "metrics_report",
+      "text": "最新指标：${platform} 内容 ${contentId} 浏览：${views} 点赞：${likes} 评论：${comments} 分享：${shares}"
+    },
+    {
+      "id": "sinked",
+      "text": "已沉淀：${platform} ${contentId} 位置：${sink}"
+    },
+    {
+      "id": "alert_violation",
+      "text": "违规警告：${platform} ${contentId} 原因：${reason} 负责人：${owner}"
+    },
+    {
+      "id": "alert_publish_retry",
+      "text": "发布重试：${platform} ${contentId} 第 ${retry} 次，原因：${reason}"
+    },
+    {
+      "id": "alert_system_error",
+      "text": "系统异常：${platform} ${contentId} 原因：${reason} 请关注"
+    }
+  ]
+}

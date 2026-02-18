@@ -1,0 +1,10 @@
+=== English Prompt (AI Optimized) ===
+Static shot cinematic urban drama video, shot in slow motion, following standard physics rules. Short-haired woman with no accessories, wearing flowing cyan traditional Chinese robes, holding a polished jade xiao flute, standing at the edge of a high cliff overlooking a glittering modern urban skyline in the far distance. She has a soft gentle smile, bright vivid sparkling eyes, with ultra-realistic natural skin texture. The frame sequentially cuts between three flattering portrait angles: full front view, 45-degree three-quarter view, and 90-degree side profile view, all layered with a faint sheer white curtain overlay that adds soft, clean depth to the visuals. High-contrast dramatic lighting illuminates the scene: magenta and cyan neon glow reflects from the city below, warm flickering fire light accents dot the cliff base, and cool ambient blue light wraps the edge of the frame, creating soft shadow play across the woman's face and robe fabric. Gentle wind softly tugs at the hem of her robes and the ends of her short hair, the slow motion pacing amplifies every subtle, delicate movement, with a calm, dreamlike, slightly ethereal atmosphere, 4K ultra HD, cinematic color grading, sharp detail.
+
+=== 中文提示词 (精简版/Director's Cut) ===
+静态机位拍摄的慢镜头都市剧情影像，遵循真实物理规则。未佩戴任何饰品的短发女子身着飘逸青色汉服，手持莹润玉箫，伫立在高耸悬崖边缘，远方是灯火璀璨的现代都市天际线。她笑容柔婉，眼眸明亮灵动，皮肤纹理真实自然。
+镜头依次切过正面、45度四分之三面、90度正侧面三个气质人像角度，全程覆有淡淡的透明白纱叠层，为画面增添柔和干净的纵深感。高对比度戏剧打光：下方城市漫来洋红与青色霓虹反光，悬崖底部点缀暖调摇曳火光，画框边缘裹着冷调环境蓝光，在女子面庞与衣料上投下柔和光影层次。
+轻风拂动她的衣摆与短发发梢，慢放放大每一处细腻微动，氛围沉静如梦、略带缥缈感。4K超高清分辨率，电影感调色，细节锐利。
+
+=== 中文技术参数 (详细版) ===
+导演说明：本次创作严格遵循6-Prism配置执行：1. 镜头(Camera)：采用固定机位拍摄，画面依次切换女子正面、45度四分之三面、90度侧面三个肖像角度，构图稳定规整，清晰呈现人物不同角度的状态；2. 光影(Lighting)：使用要求的高对比度戏剧光影，融入下方都市反射的粉青霓虹光、悬崖底部的暖调跳动火光、画面边缘的冷调环境光，兼顾人物面部的柔和度与画面的戏剧层次感；3. 物理规则(Physics)：遵循标准物理逻辑，微风自然吹动衣摆与短发发梢，动作真实不突兀；4. 播放速度(Speed)：全片采用慢动作呈现，放大微风拂动、人物眼神微动等细腻细节，强化氛围感；5. 氛围(Atmosphere)：打造清冷又灵动的梦幻氛围，传统青衣玉箫与远处现代都市天际线的碰撞契合都市戏剧的模板风格，同时叠加半透白纱帘元素还原了原本要求的柔和明亮质感。另外也落实了人物短发无配饰、皮肤质感真实、面带微笑眼神灵动的所有设定要求。

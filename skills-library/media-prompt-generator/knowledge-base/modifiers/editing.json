@@ -1,0 +1,28 @@
+{
+  "speed_reference": {
+    "steady": { 
+      "value": "0.7-0.9x", 
+      "desc": "Slow, deep, calm", 
+      "desc_cn": "慢半拍，显得深沉",
+      "keywords": ["slow motion", "steady pace", "calm movement"] 
+    },
+    "normal": { 
+      "value": "1.0x", 
+      "desc": "Normal speed", 
+      "desc_cn": "正常速度",
+      "keywords": ["real time", "natural speed"] 
+    },
+    "lively": { 
+      "value": "1.1-1.3x", 
+      "desc": "Fast, agile", 
+      "desc_cn": "快半拍，显得灵动",
+      "keywords": ["dynamic pace", "quick movement", "energetic"] 
+    },
+    "aggressive": { 
+      "value": "1.4-1.6x", 
+      "desc": "Sharp, emotional outburst", 
+      "desc_cn": "动作利落，情绪外放",
+      "keywords": ["fast paced", "aggressive motion", "intense"] 
+    }
+  }
+}

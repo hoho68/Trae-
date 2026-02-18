@@ -1,0 +1,26 @@
+{
+  "default": {
+    "style": "wechat",
+    "template": "{{text}}"
+  },
+  "rules": [
+    {
+      "name": "search",
+      "pattern": "^\\s*搜索\\s+(.+)",
+      "action": "search",
+      "template": "{{items}}"
+    },
+    {
+      "name": "extract",
+      "pattern": "^\\s*解析\\s+(https?:\\/\\/\\S+)",
+      "action": "extract",
+      "template": "{{title}}\\n{{text}}"
+    },
+    {
+      "name": "publish",
+      "pattern": "^\\s*发布\\s+([^|]+)\\|(.+)",
+      "action": "publish",
+      "template": "已排队：{{title}}"
+    }
+  ]
+}

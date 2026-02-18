@@ -1,0 +1,8 @@
+=== English Prompt (AI Optimized) ===
+Static shot, short-haired woman in casual wear with no extra accessories, holding a long sword, standing at the edge of a cliff overlooking a sprawling modern neon-lit cityscape, wearing a soft faint smile, calmly gazing into the far distance, realistic natural skin texture, high-contrast dramatic lighting mixed with vibrant colored neon glows from the city below, warm flickering fire light accents, and cool cyan ambient fill lights, slow motion capture, urban drama style, subtle gentle elegant bridal aura contrasting with the edgy dark urban setting, cinematic composition, 4K high resolution
+
+=== 中文提示词 (精简版/Director's Cut) ===
+固定静态帧，慢动作拍摄，整体为都市剧情片风格。短发女子身着素净休闲装、无多余配饰，手持长剑伫立悬崖边缘，唇角噙着淡软笑意，平静眺望下方铺展开的霓虹璀璨现代都市。高反差戏剧光影铺满画面：城市上涌的鲜亮霓虹光晕、暖调摇曳火光点缀、冷调青蓝环境补光交织，真实呈现自然细腻的皮肤肌理。女子周身淡淡的温婉优雅新娘感，与锋利冷峻的都市背景形成强烈对冲，电影级构图，4K高清分辨率。
+
+=== 中文技术参数 (详细版) ===
+导演注：本次拍摄严格遵循6棱镜配置要求：1. 镜头（S）：采用固定静态镜头，稳定构图完整收录人物持剑伫立的状态与身后都市景观，突出空间层次感；2. 灯光（T）：使用高对比度戏剧打光，融合城市彩色霓虹、火焰暖光与冷调环境氛围光，明暗反差强烈，强化都市戏剧的冲突感；3. 物理（P）：遵循标准物理规则，火焰晃动、衣料发丝随风飘动的效果均符合现实逻辑，保证画面真实自然；4. 速率（E）：全程采用慢动作拍摄，放大女子微笑凝望、发丝微动的细节，拉长情绪氛围感；5. 氛围（A）：打造反差感都市戏剧氛围，人物自带的温柔优雅婚纱感气质，与持剑、悬崖、霓虹都市的冷硬场景形成强烈碰撞，兼具故事张力与浪漫质感；6. 人物保留锚点要求的短发、休闲穿搭、无多余配饰的设定，契合参考形象的气质特点。

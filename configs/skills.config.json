@@ -1,0 +1,22 @@
+{
+  "providers": [
+    { "id": "douyin", "type": "remote" },
+    { "id": "feishu", "type": "remote" },
+    { "id": "wechat", "type": "remote" },
+    { "id": "rewrite", "type": "local" },
+    { "id": "metrics", "type": "local" }
+  ],
+  "skills": [
+    { "id": "platform:search:douyin", "provider": "douyin", "tags": ["douyin","search"] },
+    { "id": "platform:extract:douyin", "provider": "douyin", "tags": ["douyin","extract"] },
+    { "id": "platform:publish:douyin", "provider": "douyin", "tags": ["douyin","publish"] },
+    { "id": "platform:search:wechat", "provider": "wechat", "tags": ["wechat","search"], "defaults": { "appId": "${ENV:WECHAT_APP_ID}", "appSecret": "${ENV:WECHAT_APP_SECRET}" } },
+    { "id": "platform:extract:wechat", "provider": "wechat", "tags": ["wechat","extract"], "defaults": { "appId": "${ENV:WECHAT_APP_ID}", "appSecret": "${ENV:WECHAT_APP_SECRET}" } },
+    { "id": "platform:publish:wechat", "provider": "wechat", "tags": ["wechat","publish"], "defaults": { "appId": "${ENV:WECHAT_APP_ID}", "appSecret": "${ENV:WECHAT_APP_SECRET}", "token": "${ENV:WECHAT_TOKEN}" } },
+    { "id": "content:rewrite:default", "provider": "rewrite", "tags": ["rewrite"] },
+    { "id": "analytics:metrics:aggregate", "provider": "metrics", "tags": ["metrics"] },
+    { "id": "feishu:bitable:write", "provider": "feishu", "tags": ["feishu","bitable"], "defaults": { "appId": "${ENV:FEISHU_APP_ID}", "appSecret": "${ENV:FEISHU_APP_SECRET}", "appToken": "${ENV:FEISHU_BITABLE_APP_TOKEN}", "tableId": "${ENV:FEISHU_BITABLE_TABLE_ID}" } },
+    { "id": "feishu:drive:upload", "provider": "feishu", "tags": ["feishu","drive"], "defaults": { "folder": "${ENV:FEISHU_DRIVE_FOLDER_TOKEN}" } },
+    { "id": "feishu:notify:send", "provider": "feishu", "tags": ["feishu","notify"], "defaults": { "webhookUrl": "${ENV:FEISHU_WEBHOOK_URL}" } }
+  ]
+}

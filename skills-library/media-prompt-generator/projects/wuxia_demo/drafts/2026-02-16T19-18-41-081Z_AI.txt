@@ -1,0 +1,8 @@
+=== English Prompt (AI Optimized) ===
+Static shot slow motion video: A short-haired woman wearing a dark teal traditional Chinese robe (qingyi), holding a sharp long sword, stands at the edge of a high cliff overlooking a sprawling neon-lit modern urban cityscape below. She wears a soft gentle smile, gazing calmly into the far distance, with hyper-realistic detailed skin texture. The scene uses high-contrast dramatic lighting, with vibrant colored neon glows reflecting from the city beneath, warm fire light accents, and cool blue ambient highlights wrapping around the subject, deep balanced shadows enhancing the dramatic tone. Subtle slow motion captures the gentle movement of her robe hem and hair blowing in the wind, with no unnecessary camera movement.
+
+=== 中文提示词 (精简版/Director's Cut) ===
+固定机位慢镜头，无任何额外运镜。中全景取景：留着短发、身着深青传统青衣的女子手持长剑，伫立在高耸悬崖边缘，脚下远处是铺展开的霓虹闪烁的现代都市景观。她面带轻柔浅笑，目光平静望向远方，皮肤纹理细腻写实，充满真实质感。采用高反差戏剧布光：下方城市的炫目霓虹反光落在她身上，暖调火光点缀局部边缘，冷调环境蓝包裹住她的轮廓，深邃平衡的阴影强化戏剧氛围。慢镜头细腻捕捉到她的衣摆、发丝被山风拂动的微弱动态，沉静有张力。
+
+=== 中文技术参数 (详细版) ===
+导演说明：本次创作严格按照6-Prism配置落地：1. 镜头（S）：采用静态固定镜头，无额外运镜，完整呈现女子立于悬崖边缘的整体画面，聚焦人物状态与现代都市背景的反差感；2. 灯光（T）：使用要求的高对比度戏剧打光，结合下方都市反射的彩色霓虹光、暖调火光点缀、冷调环境补光三类光源，既突出人物轮廓，也打造层次丰富的光影效果；3. 物理（P）：遵循标准物理规则，衣摆、发丝被风吹动的状态自然真实，符合现实运动逻辑；4. 速度（E）：全程采用慢动作呈现，放大衣料飘动、发丝轻拂的细腻细节，强化沉静悠远的情绪表达；5. 氛围（A）：打造传统武侠意象与现代都市景观碰撞的清冷浪漫氛围，兼具江湖洒脱感与都市迷离感，同时保留人物微笑传递的柔和气质；6. 人物设定：沿用要求的短发、无配饰设定，匹配动作需求的青衣造型，同时保证皮肤质感真实自然，符合写实要求。

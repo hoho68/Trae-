@@ -1,0 +1,9 @@
+=== English Prompt (AI Optimized) ===
+Three-panel split screen static shot, displaying three angles of the same short-haired woman wearing an intricate lace white bridal gown with no accessories, holding a long sharp sword: the left panel shows 0° front view, the middle panel shows 45° three-quarter view, and the right panel shows 90° side profile view. She stands at the edge of a cliff overlooking a neon-lit modern urban cityscape at night, with a soft calm smile on her face, gazing far into the horizon. High-contrast dramatic lighting mixes vibrant colored neon glows from the city below, warm flickering fire light from small campfires at the cliff edge, and cool blue ambient accent light, highlighting both the delicate lace details of the bridal gown and the sharp edge of the sword, with hyper-realistic natural skin texture. Gentle wind blows the hem of the gown and her short hair softly, all movements are rendered in smooth slow motion, creating a moody, elegant urban drama atmosphere with no extra distracting elements in the frame.
+
+=== 中文提示词 (精简版/Director's Cut) ===
+静态三屏分镜固定长镜头。同一位留着短发、身着无配饰精致蕾丝白色婚纱的女子手持一柄锋利长剑，同时以三个角度呈现：左屏为0°正视图，中屏为45°四分之三视图，右屏为90°侧视图。她伫立在悬崖边缘，俯瞰夜晚霓虹闪烁的现代都市景观，脸上带着柔和平静的笑意，目光望向远方地平线。
+高对比度戏剧化打光混合下方城市的炫彩霓虹光晕、崖边小型篝火的暖调摇曳火光、冷蓝色环境补光，同时凸显婚纱的精致蕾丝细节与剑的锋利刃口，皮肤质感超写实自然。柔风轻轻吹动她的短发和婚纱裙摆，所有动作均为流畅慢镜头，营造出氛围感浓郁的优雅都市戏剧调性，画面中无多余干扰元素。
+
+=== 中文技术参数 (详细版) ===
+导演说明（6-Prism元素应用说明）：1. 镜头（S）：采用静态固定镜头，画面设置为三等分三面板布局，同时呈现人物0°正面、45°四分之三侧面、90°正侧面三个角度，构图稳定清晰，同时兼顾婚纱细节展示与人物动作呈现。2. 灯光（T）：严格使用要求的高对比度戏剧化布光，融合下方都市的彩色霓虹光、悬崖边的暖火光与冷调环境点缀光，既突出婚纱蕾丝的细腻纹理，也营造出充满冲突感的戏剧氛围，符合给定的风格要求。3. 物理（P）：遵循标准物理规则，裙摆、发丝被风吹动的动态，火光跳动、霓虹光影折射的效果均符合真实物理逻辑，人物皮肤质感还原真实自然。4. 速度（E）：全片采用慢动作效果，放大裙摆飘动、人物微表情变化、眼神凝望的细腻动态，强化优雅又充满张力的视觉质感。5. 氛围（A）：融合现代都市的潮流感、悬崖持剑的酷感与婚纱的柔美感，打造出优雅且充满故事感的都市戏剧氛围，契合urban_drama模板风格。6. 内容适配：三面板同步呈现女子手持长剑站在悬崖边、面带微笑凝望远方的动作，在完成婚纱多角度展示的基础上，强化了内容的故事性与视觉冲突感。

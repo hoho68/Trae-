@@ -1,0 +1,19 @@
+{
+  "welcome": {
+    "template": "欢迎关注，输入“搜索 关键词”、“解析 链接”或“发布 标题|正文”体验功能"
+  },
+  "menu": {
+    "MENU_SEARCH_AI": {
+      "type": "reply",
+      "template": "请发送：搜索 AI"
+    },
+    "MENU_EXTRACT_SAMPLE": {
+      "type": "reply",
+      "template": "请发送：解析 https://example.com"
+    },
+    "MENU_PUBLISH_GUIDE": {
+      "type": "reply",
+      "template": "请发送：发布 标题|正文"
+    }
+  }
+}

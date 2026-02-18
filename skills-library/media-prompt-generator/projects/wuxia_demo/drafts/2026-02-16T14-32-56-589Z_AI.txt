@@ -1,0 +1,8 @@
+=== English Prompt (AI Optimized) ===
+Side tracking shot maintaining constant distance following a short-haired generic character in casual wear with no accessories and realistic skin texture, moving through a rain-slicked cyberpunk apocalyptic modern urban street. High-contrast dramatic lighting with glowing neon store signs, flickering fire from burning wreckage, and cool blue ambient night accents. Enable full fluid, hair and cloth simulation: short hair blows sharply in the cold wind, casual clothing fabric ripples and swings naturally with each step and gust. Entire sequence shot in stylized slow motion, editing cuts between intimate close-up details of the character's determined expression, rain droplets hitting their skin, scraped knuckles clenched at their side, and wide action frames of collapsing futuristic skyscrapers, flying debris, embers drifting through the air, and incoming enemy drones in the distance. Build a tense, high-octane, action-packed sci-fi futuristic high-stakes atmosphere.
+
+=== 中文提示词 (精简版/Director's Cut) ===
+侧跟轨道镜头以恒定距离追随一名短发、无配饰、身着休闲便装、皮肤质感真实的普通人，行走在雨幕浸湿的赛博朋克末世都市街道。高反差戏剧布光，发光霓虹店招、燃烧残骸的明灭火光与夜境冷蓝色环境光交织。全程开启发丝与布料全动态模拟：短发被寒风猛地吹起，衣料随步幅与阵风自然晃动摇摆。全片采用风格化慢动作拍摄，剪辑自然跳转于两类镜头：特写捕捉角色坚毅神情、雨滴砸落皮肤的细微震颤、身侧攥紧的带擦伤的指节；全景呈现未来感摩天楼坍塌、飞屑四散、余烬飘穿雨幕，远处敌方无人机正高速逼近，整体构筑紧张刺激、张力拉满的硬核科幻动作氛围。
+
+=== 中文技术参数 (详细版) ===
+导演说明（6棱镜元素应用说明）：1. 镜头运用：采用恒定距离的侧面跟拍运镜，跟随角色穿行末世都市场景，搭配角色细节特写与城市全景动作画面的剪辑切换，增强叙事张力；2. 灯光设计：严格使用要求的高对比度戏剧化打光，结合霓虹店招、燃烧废墟火光、冷调夜间环境光三种光源，贴合赛博朋克风格调性；3. 物理模拟：开启流体、毛发、布料全模拟效果，实现短发被风吹动、休闲服饰随步伐和气流自然摆动的真实质感，同时还原雨滴、飞烬的飘动效果；4. 速度控制：全片采用慢动作拍摄，重点突出角色动作、布料晃动、雨滴撞击皮肤、飞屑飘散的细节，放大冲击感；5. 氛围塑造：融合科幻未来感、紧张高燃的动作感、赛博朋克末世的废土感，营造高风险的紧迫氛围；6. 人物呈现：保留角色短发、休闲穿搭、无配饰的设定，搭配写实皮肤纹理，保证人物呈现符合要求。

@@ -1,0 +1,9 @@
+=== English Prompt (AI Optimized) ===
+Static shot triptych split-screen video, three synchronized panels showing the same short-haired woman with no accessories from three angles simultaneously: left panel = full front view, middle panel = 45° three-quarter view, right panel = 90° side profile. The woman wears a flowing teal traditional robe, holds a smooth polished jade Xiao flute, stands at the edge of a cliff overlooking a sprawling neon-lit modern urban night cityscape below, with a soft gentle smile on her face, gaze drifting to the far horizon, hyper-realistic natural skin texture. High-contrast dramatic lighting illuminates the scene: vivid magenta and cyan neon light spills upward from the city below, warm orange fire glows from small campfires dotted along the cliff edge, cool pale blue ambient light accents the edges of her robe and the surface of the jade flute. Sheer white curtain panels frame the top of each triptych section, fluttering softly. All motion is captured in smooth slow motion: the hem of her robe billows gently in the mountain wind, stray strands of her short hair lift softly, the curtains sway slowly. Cinematic, romantic, elegant yet dramatic atmosphere, 4K ultra high definition, fine film grain texture.
+
+=== 中文提示词 (精简版/Director's Cut) ===
+静态固定三屏分镜同步画面：左幅为无配饰短发女性正面全貌，中幅为45°四分之三视角，右幅为90°正侧视角。女子身着飘逸水青色传统长袍，手持莹润玉箫，伫立崖边俯瞰脚下霓虹流溢的现代都市夜景，唇角噙着柔缓笑意，目光落向远方天际，皮肤质感写实自然。
+高反差戏剧打光：都市向上泼洒鲜亮洋红与青色调霓虹光，崖边散落篝火晕开暖橙光晕，冷调淡蓝环境光勾勒袍边与玉箫表面轮廓，每幅画顶框着轻晃的半透白纱帘。全程流畅慢动作：山风拂动袍角轻扬、碎发微飘，纱帘缓缓摇曳。氛围浪漫典雅兼具戏剧张力，4K超高清，带细腻电影胶片颗粒质感。
+
+=== 中文技术参数 (详细版) ===
+导演备注（6棱镜配置应用说明）：1. 镜头（S）：采用固定静态拍摄，以三屏同步分镜的形式同时呈现女子正面、45°四分之三侧、90°正侧面三个角度，无额外镜头运动，保证画面的稳定高级感。2. 灯光（T）：严格使用指定的高对比度戏剧打光，融合下方都市溢出的粉青霓虹光、悬崖边篝火的暖橙火光、冷调环境蓝紫光作为点缀，明暗对比强烈，清晰勾勒人物轮廓与玉箫的通透质感。3. 物理（P）：遵循标准物理规则，衣摆随风飘动、窗帘晃荡、发丝飞起的动态均符合自然风力逻辑，人物皮肤纹理真实自然无失真。4. 速度（E）：全片采用慢动作呈现，捕捉衣料拂动、发丝飘起的细微动态，放大浪漫雅致的氛围。5. 氛围（A）：融合东方古典意象（青衣、玉箫）与现代都市夜景的反差感，营造出清冷优雅又饱含故事性的戏剧氛围，兼顾浪漫感与戏剧张力。

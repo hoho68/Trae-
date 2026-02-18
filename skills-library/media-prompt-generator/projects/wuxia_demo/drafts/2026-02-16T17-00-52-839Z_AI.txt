@@ -1,0 +1,9 @@
+=== English Prompt (AI Optimized) ===
+Static shot slow motion video, short-haired woman with no additional accessories, wearing a flowing teal traditional robe, holding a smooth polished jade flute, standing at the edge of a cliff overlooking a sprawling neon-lit modern urban skyline in the distance, with a soft gentle smile on her face, gaze calmly fixed on the far horizon, hyper-realistic natural skin texture. High-contrast dramatic lighting is applied: neon pink and electric blue glows spill from the modern city below, warm orange firelight flickers from small campfires at the cliff base, cool silver ambient accent light outlines the edges of her robe and the jade flute, deep soft shadows fall on the unlit side of her face to amplify dramatic effect, all elements follow standard physics rules, the scene carries a hauntingly elegant, dreamy atmosphere that blends traditional oriental aesthetics with modern urban vibes.
+
+=== 中文提示词 (精简版/Director's Cut) ===
+固定机位慢镜头拍摄。无多余配饰的短发女子身着飘逸水绿色传统长袍，手持莹润抛光玉笛，伫立于悬崖边缘，远眺远处延绵铺展的霓虹都市天际线。她面带柔淡笑意，目光平静落向远方地平线，皮肤纹理自然写实、极具真实感。
+采用高对比度戏剧化打光：下方城市漫溢出霓虹粉与电光蓝色辉光，崖底零星营火跃动着暖橙色火光，冷银色环境轮廓光勾勒出袍角与玉笛边缘，面部未受光侧覆着柔和深影增强戏剧张力。整体氛围清灵隽雅、如梦似幻，融合东方传统美学与现代都市质感，所有元素符合物理规律。
+
+=== 中文技术参数 (详细版) ===
+导演说明：本次创作严格遵循6棱镜配置要求：1. 镜头（S）：采用固定静态镜头，稳定呈现人物的正面、45度四分之三侧脸、90度正侧脸三个视角，避免镜头晃动干扰人物沉静气质的表达；2. 灯光（T）：使用高对比戏剧化打光，结合下方都市的彩色霓虹光、悬崖底部的暖篝火光、冷调环境装饰光三类光源，在人物面部和衣身形成清晰明暗层次，强化戏剧氛围感；3. 物理（P）：遵循标准物理规则，衣料随风飘动、光影反射等动态均符合现实逻辑，同时保留高度写实的皮肤质感；4. 速度（E）：全片采用慢动作处理，细腻捕捉衣袂翻飞、发丝轻晃的微小动态，拉长情绪表达的沉浸感；5. 氛围（A）：打造古典东方意境与现代都市感碰撞的缥缈悠远氛围，女子持箫笑望远方的画面充满叙事留白感，兼顾优雅与戏剧张力。

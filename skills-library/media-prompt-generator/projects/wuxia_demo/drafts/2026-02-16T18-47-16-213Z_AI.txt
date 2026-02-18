@@ -1,0 +1,8 @@
+=== English Prompt (AI Optimized) ===
+Urban drama style static shot video, short-haired woman with no accessories wearing dark cyan casual clothing, holding a sharp ancient sword, standing on the edge of a skyscraper rooftop cliff overlooking a sprawling modern city at night, gazing calmly at the distant horizon. Hyper-realistic detailed skin texture, high-contrast dramatic lighting with vibrant pink and blue neon glows from the city below, warm flickering fire accents from a small burning barrel nearby, cool night ambient light wrapping the scene. Entire sequence rendered in smooth slow motion, no camera movement, cinematic gritty urban aesthetic, crisp sharp details.
+
+=== 中文提示词 (精简版/Director's Cut) ===
+固定中全景静态镜头，都市剧风格，全程流畅慢动作呈现，无任何摄影机位移。未佩戴配饰的短发女子身着深青色休闲装束，手持一柄锋利古剑，伫立在深夜摩天楼天台边缘，平静凝望远端地平线，俯瞰脚下铺展的辽阔现代都会。采用高反差戏剧布光，人物皮肤纹理超写实细腻：下方城市漫出艳粉与冰蓝色霓虹光晕，旁侧小型燃烧桶溢出暖调摇曳火光，整体被清冽夜环境光包裹，呈现粗粝电影感都市美学，所有细节锐利清晰。
+
+=== 中文技术参数 (详细版) ===
+导演注解：本次创作严格遵循6-Prism配置执行：1. 镜头：采用固定静止镜头，无任何运镜晃动，完整呈现人物持剑伫立的全貌，保障叙事沉稳感；2. 灯光：运用指定的高对比度戏剧光影，结合城市低空的彩色霓虹光源、天台附近燃烧物的跃动火光、夜间冷调环境补光三类光源，最大化突出人物轮廓与场景氛围感；3. 物理：采用标准现实物理规则，衣摆、发丝飘动及光影变化均符合真实逻辑；4. 速度：全程使用慢动作拍摄，放大人物细微神态、衣料拂动等细节，强化情绪张力；5. 氛围：打造冷冽疏离的都市侠客氛围，现代都市高空场景与古风宝剑的反差强化故事感，契合都市剧情风格定位。人物适配设定为短发无配饰，搭配写实肌肤质感，完全符合需求参数。

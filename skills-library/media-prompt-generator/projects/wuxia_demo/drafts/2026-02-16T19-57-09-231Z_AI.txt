@@ -1,0 +1,8 @@
+=== English Prompt (AI Optimized) ===
+Static three-panel split screen video, slow motion pacing, standard real-world physics. A short-haired woman with no accessories dressed in dark teal casual wear, holding a sharp sword, walks slowly toward the edge of a cliff overlooking a sprawling modern neon-lit urban cityscape, then stops to gaze far into the horizon. The three panels display the woman simultaneously from three angles: straight front view, 45-degree three-quarter view, and 90-degree side profile view, with soft sheer white curtain framing the top edge of all three panels. High-contrast dramatic lighting: vibrant cyan and magenta neon glows reflect off the woman's realistic textured skin and the sword blade, warm flickering fire light accents from distant city fires add depth, cool ambient night air light fills the negative space. The atmosphere blends soft elegant aesthetic with tense, melancholic urban drama tone, no abrupt cuts, smooth motion.
+
+=== 中文提示词 (精简版/Director's Cut) ===
+静态三屏分屏慢动作画面，遵循真实物理规则，无突兀转场，全程动作流畅自然。三屏顶部均由半透明白色纱帘柔化边框，同时从正前方、45度四分之三侧面、90度正侧面三个角度，同步拍摄无配饰、短发、身着深青色休闲服、手持利刃的女子：她缓步走向悬崖边缘，脚下是霓虹密布的广阔现代都市景观，停步后凝视远方地平线。采用高对比度戏剧布光，鲜亮青、品红色霓虹反射在她肌理真实的皮肤与剑刃上，远处城市零星火光的暖调闪烁增强层次，负空间被夜晚冷调环境光填充，整体融合柔雅美学与紧绷沉郁的都市戏剧质感。
+
+=== 中文技术参数 (详细版) ===
+导演注（6-Prism配置落地说明）：1. 镜头（S）：采用固定静态镜头，设计三屏分镜同时呈现人物正面、45°四分之三侧面、90°正侧面三个视角，完整清晰展现人物动作状态，避免镜头晃动分散叙事重心。2. 打光（T）：使用要求的高对比度戏剧光效，融合现代都市彩色霓虹光源、远处火光暖调点缀、夜间冷调环境补光，突出人物轮廓与真实皮肤质感，兼顾优雅感与戏剧张力。3. 物理规则（P）：遵循标准现实物理逻辑，衣料飘动、发丝晃动、剑体反光等效果均符合真实运动规律，保证画面真实可信。4. 速率（E）：全程采用慢动作呈现，放大女子持剑走向悬崖、驻足远望的动作细节，拉长情绪释放节奏，强化沉浸感。5. 氛围（A）：融合原三格肖像设定中白纱帘背景的柔雅气质，与都市悬崖、持剑叙事的冷冽戏剧感，营造出温柔优雅又带有怅然张力的都市剧情氛围。同时匹配角色锚点要求（休闲装、短发、无配饰），落地用户指定的着青衣持剑走向悬崖望远方的核心动作与现代都市环境设定。

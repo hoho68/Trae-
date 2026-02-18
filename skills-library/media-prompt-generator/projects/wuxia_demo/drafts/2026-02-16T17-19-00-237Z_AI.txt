@@ -1,0 +1,8 @@
+=== English Prompt (AI Optimized) ===
+Static shot, slow motion cinematic urban drama video. Short-haired woman with realistic natural skin texture, no accessories, wearing elegant cyan traditional robe, holding a sharp ancient sword in her right hand, standing steadily on the edge of a high cliff that overlooks a sprawling neon-lit modern metropolitan city below. She wears a soft faint smile on her face, her eyes calmly gazing far into the distant city skyline. High-contrast dramatic lighting: vibrant colored neon glows from the city below reflect on her face and robe, warm flickering fire light accents dance at the edge of the cliff, cool ambient blue light fills the dark shadow areas of the frame. Standard physics, soft wind blows her robe and short hair gently, ultra-realistic details, 4K resolution, cinematic grading.
+
+=== 中文提示词 (精简版/Director's Cut) ===
+定机位慢镜头都市剧情画面，4K超写实画质，电影级调色，遵循真实物理逻辑。短发女子肤质自然细腻，未佩戴任何配饰，身着雅致青色传统长袍，右手持一柄锋利古剑，稳稳伫立在高耸悬崖边缘，俯瞰下方霓虹密布的广袤现代都市。她唇角噙着淡柔笑意，目光平静落向远处城市天际线。高反差戏剧打光：下方城市的鲜亮霓虹光影在她面庞与衣袍上投下浮动反光，悬崖边缘暖调火光摇曳，冷调环境蓝填充画面暗部。柔风轻轻拂动她的衣摆与短发。
+
+=== 中文技术参数 (详细版) ===
+导演说明：1. 镜头（S）：采用固定静态镜头，完整收录人物全身姿态、持剑动作以及悬崖与下方都市的全景关系，无多余镜头运动，让观众专注于人物神态与环境的反差感。2. 灯光（T）：严格使用要求的高对比度戏剧化打光，以下方都市溢出的彩色霓虹为主要环境光源，悬崖边跳动的火焰作为暖调点缀，同时加入冷调环境蓝填充暗部，形成强烈的光影层次，契合都市剧情片的视觉风格。3. 物理（P）：遵循标准物理规则，人物衣袂飘动、发丝晃动、火焰跳跃的效果都符合现实逻辑，搭配真实皮肤纹理要求，保证画面真实可信。4. 速度（E）：全程采用慢动作呈现，放大女子微笑凝望远方的细腻微表情，以及衣物随风飘动的舒展质感，拉长情绪表达的时长，强化氛围感。5. 氛围（A）：打造古典武侠元素与现代都市碰撞的独特反差氛围，苍凉的高空悬崖与下方繁华霓虹都市形成强烈视觉对比，女子淡然的神态为画面注入故事感，整体呈现冷峻又富有诗意的都市戏剧质感。6. 人物设定：保留基础设定中的短发、无配饰特征，结合青衣持剑的动作要求，同时添加真实皮肤质感的细节约束，保证人物形象鲜活生动。

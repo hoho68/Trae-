@@ -1,0 +1,17 @@
+=== English Prompt  ===
+[Subject]: A generic character, casual wear, short hair, none.
+[Action]: 一名女侠客。手持宝剑。站在悬崖上。
+[Environment]: Modern urban setting, realistic skin texture.
+[Tech]: static shot, sunlight, , normal.
+[Atmosphere]:
+
+=== 中文提示词参考 ===
+[主体]: A generic character (包含: casual wear, short hair, none)
+[动作]: 一名女侠客。手持宝剑。站在悬崖上。
+[环境]: 现代都市背景，真实的皮肤质感
+[技术参数]: 
+  - 运镜: static shot
+  - 光影: sunlight
+  - 物理: 无
+  - 速度: normal
+  - 氛围: 无

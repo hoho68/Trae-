@@ -1,0 +1,8 @@
+=== English Prompt (AI Optimized) ===
+Urban drama style video, three equal side-by-side static frames displayed in parallel, respectively showing the front, 45-degree three-quarter, and side profile views of a short-haired woman with no accessories, wearing a flowing cyan robe, holding a sharp traditional sword, standing on the edge of a cliff overlooking a neon-lit modern urban skyline in the distance. She wears a soft faint smile, her gaze fixed steadily on the faraway city, with hyper-realistic detailed skin texture. High-contrast dramatic lighting is applied: vibrant pink and blue neon glows reflect off her face and sword blade, warm fire flicker accents come from distant urban street fires, paired with cool ambient night air lighting. All three panels use locked static camera, standard real-world physics, all movements including fluttering robe fabric and dancing firelight are rendered in smooth slow motion, creating a moody poetic atmosphere that blends gentle elegant aesthetic with gritty urban dramatic tension.
+
+=== 中文提示词 (精简版/Director's Cut) ===
+都市剧情风格，三组等大的固定静止机位画面横向并排同步呈现，分别对应正面、45度四分之三、侧面三个拍摄角度：无配饰的短发女子身着飘逸青色长袍，手持锋利传统古剑，伫立崖边远眺霓虹闪烁的远方现代都市天际线。她面带浅淡柔笑，视线稳稳落向远方城市，皮肤纹理超写实细腻。采用高对比度戏剧打光：亮粉与冰蓝霓虹反光落在她的面颊与剑刃上，远处都市街头火光的暖调闪烁融合冷调夜环境光。长袍飘拂、火光跃动等所有动态均遵循现实物理规则，以流畅慢镜头呈现，营造出糅合温婉优雅美学与粗粝都市戏剧张力的沉郁诗意氛围。
+
+=== 中文技术参数 (详细版) ===
+导演注：本次视频严格按照6-Prism配置创作：1. 镜头：采用固定静态镜头，同步呈现三个并排画面（分别为正面、45度四分之三侧面、纯侧面），无额外运镜干扰，完整清晰展现人物不同角度的状态；2. 灯光：使用要求的高对比度戏剧化打光，融合远处都市的粉蓝霓虹反光、零星暖调火光点缀、冷调夜间环境光，明暗错落突出人物皮肤、衣料与宝剑的质感；3. 物理：采用标准现实物理规则，衣摆飘动、发丝晃动、火光摇曳等动态均符合自然真实逻辑；4. 速度：全片采用慢动作呈现，放大风吹衣料、眼神微动等细腻动态，强化情绪感染力；5. 氛围：打造传统侠客气质与现代都市感碰撞的清冷诗意氛围，结合女子微笑凝望远方的神态，兼顾温柔优雅感与故事张力；6. 内容适配：匹配都市drama风格模板，人物符合短头发、无配饰的设定，同时保留写实皮肤质感的要求。

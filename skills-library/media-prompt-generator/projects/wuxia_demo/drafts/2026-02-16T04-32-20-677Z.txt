@@ -1,0 +1,4 @@
+[Subject]: A generic character, casual wear, short hair, none.
+[Action]: drawing sword under the moonlight
+[Environment]: Modern urban setting, realistic skin texture.
+[Tech]: 35mm or 50mm lens, medium shot, moonlight, muscle compression on contact, clothing fabric moving naturally, 1.0x.

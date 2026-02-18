@@ -1,0 +1,9 @@
+=== English Prompt (AI Optimized) ===
+Static fixed shot, slow motion, a woman with short hair, no accessories, wearing a flowing teal traditional Chinese robe, holding a smooth carved jade xiao flute, standing at the edge of a high cliff overlooking a sprawling neon-lit modern urban metropolis below. She wears a soft gentle smile on her face, gazing calmly towards the far horizon. High-contrast dramatic lighting is applied: vivid magenta and cyan neon glows from the city below bounce off the edges of her robe, faint warm fire light accents illuminate the side of her face, cool pale blue ambient light from the dark night sky casts soft natural shadows, realistic natural skin texture, delicate elegant visual style, standard real-world physics, no distortion or extra artifacts.
+
+=== 中文提示词 (精简版/Director's Cut) ===
+Static fixed medium-long shot, 120fps slow motion. A short-haired woman with no accessories, dressed in a flowing teal traditional Chinese robe, holds a smoothly carved jade xiao flute, standing at the edge of a high cliff overlooking the sprawling neon-lit modern metropolis far below. Her robe hem sifts gently in the mountain breeze, she wears a soft gentle smile, gaze calmly fixed on the distant horizon.
+High-contrast dramatic lighting: vivid magenta and cyan neon glows from the city bounce off the robe edges, faint warm firelight gilds the side of her face, cool pale blue night sky ambient light casts soft natural shadows. Realistic natural skin texture, delicate elegant visual style, conforms to real-world physics, no distortion or extra artifacts.
+
+=== 中文技术参数 (详细版) ===
+导演说明：本次创作严格遵循6-Prism配置要求执行：1. 镜头（S）：采用静态固定镜头，完整收录人物姿态、手中玉箫与悬崖、背景都市的空间关系，保证叙事清晰不受晃动干扰；2. 灯光（T）：使用指定的高对比度戏剧化打光，引入下方都市投射的粉青霓虹光、暖调火光边缘点缀、夜空冷蓝环境光三类光源形成丰富明暗层次，同时保留真实的皮肤质感；3. 物理规则（P）：遵循标准现实物理逻辑，衣料飘动、光线反射等效果均符合现实规律；4. 速度（E）：全程采用慢动作呈现，放大人物微笑神态、衣摆随风微动的细腻细节，强化优雅柔美的气质；5. 氛围（A）：打造传统古风意象（青衣、玉箫）与现代赛博都市霓虹碰撞的独特氛围感，兼具清冷疏离与浪漫柔和的戏剧张力，契合要求的精致优雅视觉调性。

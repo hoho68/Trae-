@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "7788:7788"
+    environment:
+      NODE_ENV: production
+      # 从 configs/.env 中读取以下变量
+      # DOUBAO_API_KEY=your_key
+      # FEISHU_APP_ID=your_app_id
+      # FEISHU_APP_SECRET=your_secret
+      # 等等
+    volumes:
+      # 挂载配置目录，这样可以在运行时更新配置
+      - ./configs:/app/configs:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7788/skills"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # 可选：添加日志服务（如果你想集中管理日志）
+  # logs:
+  #   image: fluent/fluent-bit:latest
+  #   volumes:
+  #     - ./logs:/logs
+  #   depends_on:
+  #     - app

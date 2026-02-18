@@ -1,0 +1,25 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/core" },
+    { "path": "./packages/integrations/harmony-hvigor" },
+    { "path": "./packages/integrations/mcp-client" },
+    { "path": "./packages/integrations/feishu" },
+    { "path": "./packages/integrations/wechat" },
+    { "path": "./packages/cli" },
+    { "path": "./packages/server" },
+    { "path": "./packages/integrations/shell" },
+    { "path": "./packages/integrations/node" },
+    { "path": "./packages/integrations/python" },
+    { "path": "./packages/platforms/douyin-search" },
+    { "path": "./packages/platforms/douyin-extract" },
+    { "path": "./packages/platforms/douyin-publish" },
+    { "path": "./packages/platforms/wechat-search" },
+    { "path": "./packages/platforms/wechat-extract" },
+    { "path": "./packages/platforms/wechat-publish" },
+    { "path": "./packages/processing/rewrite" },
+    { "path": "./packages/analytics/metrics" },
+    { "path": "./packages/workflow" },
+    { "path": "./packages/datastore" }
+  ]
+}

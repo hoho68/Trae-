@@ -1,0 +1,27 @@
+{
+  "name": "@skills/cli",
+  "version": "0.0.1",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "skills": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@skills/core": "0.0.1",
+    "@skills/integrations-harmony-hvigor": "0.0.1",
+    "@skills/integrations-mcp-client": "0.0.1",
+    "@skills/integrations-feishu": "0.0.1",
+    "@skills/platforms-douyin-search": "0.0.1",
+    "@skills/platforms-douyin-extract": "0.0.1",
+    "@skills/platforms-douyin-publish": "0.0.1",
+    "@skills/platforms-wechat-search": "0.0.1",
+    "@skills/platforms-wechat-extract": "0.0.1",
+    "@skills/platforms-wechat-publish": "0.0.1",
+    "@skills/processing-rewrite": "0.0.1",
+    "@skills/analytics-metrics": "0.0.1"
+  }
+}
