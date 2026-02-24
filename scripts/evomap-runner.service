@@ -1,0 +1,12 @@
+[Unit]
+Description=EvoMap Runner (Auto Apply + Canary + Rollback)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/data/skills-platform-runner
+EnvironmentFile=/data/skills-platform-runner/configs/.env
+ExecStart=/usr/bin/env node scripts/evomap/runner.mjs
+StandardOutput=journal
+StandardError=journal

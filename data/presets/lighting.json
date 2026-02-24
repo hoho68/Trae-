@@ -1,0 +1,58 @@
+[
+  {
+    "id": "l1",
+    "name": "黄金时刻",
+    "name_en": "Golden Hour",
+    "keywords": "golden hour lighting, warm orange sunlight, long shadows, backlit glow",
+    "time": "sunset/sunrise"
+  },
+  {
+    "id": "l2",
+    "name": "蓝调时刻",
+    "name_en": "Blue Hour",
+    "keywords": "blue hour, twilight, cool blue tones, ambient city lights, soft diffused light",
+    "time": "dusk"
+  },
+  {
+    "id": "l3",
+    "name": "伦勃朗光",
+    "name_en": "Rembrandt",
+    "keywords": "Rembrandt lighting, dramatic side light, triangle highlight on cheek, deep shadows, chiaroscuro",
+    "time": "studio"
+  },
+  {
+    "id": "l4",
+    "name": "霓虹夜光",
+    "name_en": "Neon Night",
+    "keywords": "neon light, night scene, colorful reflections, wet pavement glow, purple and cyan",
+    "time": "night"
+  },
+  {
+    "id": "l5",
+    "name": "柔光棚拍",
+    "name_en": "Studio Softbox",
+    "keywords": "studio lighting, softbox, even illumination, white background, no harsh shadows",
+    "time": "studio"
+  },
+  {
+    "id": "l6",
+    "name": "自然漫射",
+    "name_en": "Natural Diffuse",
+    "keywords": "overcast natural light, soft diffused, no direct sunlight, even exposure, outdoor",
+    "time": "day"
+  },
+  {
+    "id": "l7",
+    "name": "硬光强对比",
+    "name_en": "Hard Contrast",
+    "keywords": "hard light, strong contrast, crisp shadows, dramatic, high key or low key",
+    "time": "any"
+  },
+  {
+    "id": "l8",
+    "name": "体积光",
+    "name_en": "Volumetric",
+    "keywords": "volumetric lighting, god rays, light beams through fog, atmospheric, cinematic depth",
+    "time": "any"
+  }
+]

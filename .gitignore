@@ -42,3 +42,12 @@ coverage/
 # Temporary files
 tmp/
 temp/
+assets/gep/
+assets/evomap/
+build-output.txt
+tsc-output.txt
+test_output.txt
+.claude/
+MyObsidianVault/
+openclwd Ali/
+nul

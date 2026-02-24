@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学习中心 — 致盛出海</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; min-height: 100vh; }
+
+/* Nav */
+.topnav { display: flex; align-items: center; background: #1a1d2e; border-bottom: 1px solid #2d3148; padding: 0 24px; height: 52px; }
+.nav-brand { font-size: 15px; font-weight: 700; color: #a78bfa; margin-right: 32px; letter-spacing: .5px; }
+.nav-link { color: #94a3b8; text-decoration: none; font-size: 13px; padding: 0 14px; height: 52px; display: flex; align-items: center; border-bottom: 2px solid transparent; transition: all .2s; }
+.nav-link:hover { color: #e2e8f0; }
+.nav-link.active { color: #a78bfa; border-bottom-color: #a78bfa; }
+
+/* Layout */
+.page { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+.page-header { margin-bottom: 28px; }
+.page-title { font-size: 22px; font-weight: 700; color: #e2e8f0; }
+.page-desc { font-size: 13px; color: #64748b; margin-top: 6px; line-height: 1.6; }
+
+/* Two-column layout */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+@media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+
+/* Card */
+.card { background: #1a1d2e; border: 1px solid #2d3148; border-radius: 12px; padding: 20px; }
+.card-title { font-size: 13px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+
+/* Upload area */
+.upload-zone { border: 2px dashed #2d3148; border-radius: 10px; padding: 24px 16px; text-align: center; cursor: pointer; transition: all .2s; margin-bottom: 12px; }
+.upload-zone:hover, .upload-zone.drag-over { border-color: #7c3aed; background: rgba(124,58,237,.05); }
+.upload-icon { font-size: 32px; margin-bottom: 8px; }
+.upload-text { font-size: 13px; color: #64748b; }
+.upload-hint { font-size: 11px; color: #475569; margin-top: 4px; }
+
+/* Form fields */
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: 11px; color: #64748b; font-weight: 500; margin-bottom: 4px; }
+.field input, .field textarea, .field select {
+  width: 100%; background: #0f1117; border: 1px solid #2d3148; border-radius: 8px;
+  color: #e2e8f0; padding: 8px 10px; font-size: 13px; font-family: inherit;
+}
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: #7c3aed; }
+.field textarea { resize: vertical; min-height: 160px; }
+
+/* Buttons */
+.btn { padding: 8px 18px; border-radius: 8px; border: none; font-size: 13px; font-weight: 500; cursor: pointer; transition: all .15s; }
+.btn-primary { background: #7c3aed; color: #fff; }
+.btn-primary:hover { background: #6d28d9; }
+.btn-primary:disabled { background: #4c1d95; color: #7c3aed; cursor: not-allowed; }
+.btn-outline { background: transparent; border: 1px solid #2d3148; color: #94a3b8; }
+.btn-outline:hover { border-color: #7c3aed; color: #a78bfa; }
+.btn-danger { background: transparent; border: 1px solid #7f1d1d; color: #fca5a5; font-size: 12px; padding: 4px 10px; }
+.btn-danger:hover { background: #7f1d1d; }
+.btn-success { background: #14532d; color: #86efac; font-size: 12px; padding: 4px 10px; }
+.btn-success:hover { background: #166534; }
+
+/* Material list */
+.mat-list { display: flex; flex-direction: column; gap: 8px; max-height: 400px; overflow-y: auto; }
+.mat-item { background: #0f1117; border: 1px solid #2d3148; border-radius: 8px; padding: 12px; }
+.mat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.mat-title { font-size: 13px; font-weight: 600; color: #e2e8f0; }
+.mat-status { font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+.mat-status.pending { background: #1c1917; color: #a8a29e; border: 1px solid #44403c; }
+.mat-status.analyzing { background: #1e1b4b; color: #a5b4fc; border: 1px solid #3730a3; }
+.mat-status.done { background: #052e16; color: #86efac; border: 1px solid #14532d; }
+.mat-status.error { background: #450a0a; color: #fca5a5; border: 1px solid #7f1d1d; }
+.mat-meta { font-size: 11px; color: #475569; }
+.mat-actions { display: flex; gap: 6px; margin-top: 8px; }
+
+/* Analysis result */
+.result-box { background: #0f1117; border: 1px solid #2d3148; border-radius: 8px; padding: 16px; margin-top: 16px; display: none; }
+.result-box.open { display: block; }
+.result-section { margin-bottom: 16px; }
+.result-section-title { font-size: 12px; font-weight: 600; color: #64748b; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .5px; }
+.result-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; font-size: 12px; }
+.result-item-label { color: #94a3b8; min-width: 80px; }
+.result-item-val { color: #e2e8f0; flex: 1; }
+.result-tag { display: inline-block; background: #1e293b; border: 1px solid #334155; color: #94a3b8; font-size: 11px; padding: 2px 8px; border-radius: 6px; margin: 2px; cursor: pointer; transition: all .15s; }
+.result-tag:hover, .result-tag.selected { background: #2d1f6e; border-color: #7c3aed; color: #a78bfa; }
+.result-footer { display: flex; gap: 8px; margin-top: 12px; }
+
+/* Loading spinner */
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #7c3aed; border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Toast */
+.toast { position: fixed; bottom: 24px; right: 24px; background: #1e2035; border: 1px solid #2d3148; color: #e2e8f0; padding: 10px 16px; border-radius: 8px; font-size: 13px; z-index: 200; transform: translateY(80px); opacity: 0; transition: all .3s; }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { border-color: #166534; color: #86efac; }
+.toast.error { border-color: #7f1d1d; color: #fca5a5; }
+
+.empty { font-size: 13px; color: #475569; padding: 16px 0; text-align: center; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="nav-brand">致盛出海</span>
+  <a href="/dashboard" class="nav-link">技能测试</a>
+  <a href="/projects" class="nav-link">项目资产</a>
+  <a href="/prompt-studio" class="nav-link">提示词工作台</a>
+  <a href="/knowledge" class="nav-link">知识库</a>
+  <a href="/learning" class="nav-link active">学习中心</a>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <div class="page-title">学习中心</div>
+    <div class="page-desc">导入优秀的提示词资料，由 AI 自动分析并提炼风格词汇、光影模板、构图规律，丰富预设库和知识库。</div>
+  </div>
+
+  <div class="cols">
+    <!-- Left: Upload -->
+    <div>
+      <div class="card">
+        <div class="card-title">导入学习材料</div>
+
+        <!-- Drag zone -->
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+          <div class="upload-icon">📄</div>
+          <div class="upload-text">点击选择文件或拖拽到此处</div>
+          <div class="upload-hint">支持 .txt · .md · .json 文件</div>
+        </div>
+        <input type="file" id="fileInput" accept=".txt,.md,.json" style="display:none" onchange="onFileSelect(event)" />
+
+        <div class="field">
+          <label>材料标题</label>
+          <input id="matTitle" placeholder="如：电影感提示词精选" />
+        </div>
+        <div class="field">
+          <label>材料内容（直接粘贴文本）</label>
+          <textarea id="matContent" placeholder="粘贴提示词资料、风格描述、优秀案例文本..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="uploadMaterial()" id="uploadBtn">上传并保存</button>
+      </div>
+
+      <!-- Analysis trigger -->
+      <div class="card" style="margin-top:16px;">
+        <div class="card-title">AI 分析提炼</div>
+        <p style="font-size:13px;color:#64748b;margin-bottom:14px;">选择已保存的材料，由 Doubao AI 分析提炼风格关键词、光影词汇、提示词模式。</p>
+        <div class="field">
+          <label>选择材料</label>
+          <select id="analyzeSelect"><option value="">— 请先上传材料 —</option></select>
+        </div>
+        <button class="btn btn-primary" onclick="analyzeMaterial()" id="analyzeBtn">开始分析</button>
+
+        <!-- Result -->
+        <div class="result-box" id="resultBox">
+          <div class="result-section">
+            <div class="result-section-title">提炼结果</div>
+            <div id="resultContent" style="font-size:13px;color:#94a3b8;white-space:pre-wrap;line-height:1.7;"></div>
+          </div>
+          <div class="result-section">
+            <div class="result-section-title">点击标签加入预设库</div>
+            <div id="extractedTags"></div>
+          </div>
+          <div class="result-footer">
+            <button class="btn btn-outline" onclick="saveAllToKnowledge()">全部存入知识库</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Material list -->
+    <div>
+      <div class="card">
+        <div class="card-title">已上传材料 <span id="matCount" style="font-weight:400;text-transform:none;"></span></div>
+        <div class="mat-list" id="matList">
+          <div class="empty">暂无材料</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let materials = [];
+let lastAnalysis = null;
+
+async function loadMaterials() {
+  try {
+    materials = await fetch('/data/learning').then(r => r.json());
+    renderMatList();
+    renderAnalyzeSelect();
+  } catch (e) { console.error(e); }
+}
+
+function renderMatList() {
+  const el = document.getElementById('matList');
+  document.getElementById('matCount').textContent = `(${materials.length})`;
+  if (!materials.length) { el.innerHTML = '<div class="empty">暂无材料</div>'; return; }
+  el.innerHTML = materials.map(m => `
+    <div class="mat-item">
+      <div class="mat-header">
+        <span class="mat-title">${m.title}</span>
+        <span class="mat-status ${m.status}">${statusLabel(m.status)}</span>
+      </div>
+      <div class="mat-meta">${formatDate(m.uploadedAt)}</div>
+      <div class="mat-actions">
+        <button class="btn btn-success" onclick="selectForAnalysis('${m.id}')">分析此材料</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderAnalyzeSelect() {
+  const sel = document.getElementById('analyzeSelect');
+  if (!materials.length) { sel.innerHTML = '<option value="">— 请先上传材料 —</option>'; return; }
+  sel.innerHTML = materials.map(m => `<option value="${m.id}">${m.title}</option>`).join('');
+}
+
+function selectForAnalysis(id) {
+  const sel = document.getElementById('analyzeSelect');
+  sel.value = id;
+  sel.scrollIntoView({ behavior: 'smooth' });
+}
+
+function statusLabel(s) {
+  return { pending: '待分析', analyzing: '分析中...', done: '已完成', error: '失败' }[s] || s;
+}
+
+function formatDate(iso) {
+  try { return new Date(iso).toLocaleString('zh-CN', { month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }); }
+  catch { return iso; }
+}
+
+// ── Upload ──
+function onDragOver(e) { e.preventDefault(); document.getElementById('uploadZone').classList.add('drag-over'); }
+function onDragLeave() { document.getElementById('uploadZone').classList.remove('drag-over'); }
+function onDrop(e) {
+  e.preventDefault();
+  document.getElementById('uploadZone').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) readFile(file);
+}
+function onFileSelect(e) {
+  const file = e.target.files[0];
+  if (file) readFile(file);
+}
+function readFile(file) {
+  const reader = new FileReader();
+  reader.onload = ev => {
+    document.getElementById('matContent').value = ev.target.result;
+    if (!document.getElementById('matTitle').value) {
+      document.getElementById('matTitle').value = file.name.replace(/\.[^.]+$/, '');
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+async function uploadMaterial() {
+  const title = document.getElementById('matTitle').value.trim();
+  const content = document.getElementById('matContent').value.trim();
+  if (!content) return showToast('请输入或粘贴材料内容', 'error');
+  const btn = document.getElementById('uploadBtn');
+  btn.disabled = true; btn.textContent = '上传中...';
+  try {
+    const r = await fetch('/data/learning/upload', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ title: title || '未命名材料', content })
+    });
+    if (!r.ok) throw new Error((await r.json()).error);
+    showToast('材料已保存', 'success');
+    document.getElementById('matTitle').value = '';
+    document.getElementById('matContent').value = '';
+    await loadMaterials();
+  } catch (e) { showToast('上传失败: ' + e.message, 'error'); }
+  btn.disabled = false; btn.textContent = '上传并保存';
+}
+
+// ── Analyze with Doubao ──
+async function analyzeMaterial() {
+  const matId = document.getElementById('analyzeSelect').value;
+  if (!matId) return showToast('请选择要分析的材料', 'error');
+
+  const btn = document.getElementById('analyzeBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> 分析中...';
+  document.getElementById('resultBox').classList.remove('open');
+
+  try {
+    // Fetch full material content
+    const allMats = await fetch('/data/learning').then(r => r.json());
+    // We need the full content — fetch the material file via a listing trick
+    // Actually we need to read content: call analyze endpoint which calls Doubao
+    const r = await fetch('/data/learning/analyze', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ matId })
+    });
+
+    if (!r.ok) {
+      const err = await r.json();
+      throw new Error(err.error || 'Analysis failed');
+    }
+
+    const result = await r.json();
+    lastAnalysis = result;
+    displayResult(result);
+    showToast('分析完成', 'success');
+  } catch (e) {
+    // If analyze endpoint not yet implemented, show instructions
+    if (e.message.includes('Not found') || e.message.includes('404')) {
+      showToast('分析接口暂未部署（需配置 DOUBAO_API_KEY）', 'error');
+    } else {
+      showToast('分析失败: ' + e.message, 'error');
+    }
+  }
+
+  btn.disabled = false; btn.textContent = '开始分析';
+}
+
+function displayResult(result) {
+  const box = document.getElementById('resultBox');
+  const content = document.getElementById('resultContent');
+  const tags = document.getElementById('extractedTags');
+
+  // Show raw analysis text
+  content.textContent = result.analysis || JSON.stringify(result, null, 2);
+
+  // Extract tags if present
+  const allTags = [
+    ...(result.styleKeywords || []),
+    ...(result.lightingTerms || []),
+    ...(result.promptPatterns || [])
+  ];
+  if (allTags.length) {
+    tags.innerHTML = allTags.map(t =>
+      `<span class="result-tag" onclick="this.classList.toggle('selected')">${t}</span>`
+    ).join('');
+  } else {
+    tags.innerHTML = '<span style="font-size:12px;color:#475569;">AI 未提取到结构化标签</span>';
+  }
+
+  box.classList.add('open');
+}
+
+async function saveAllToKnowledge() {
+  if (!lastAnalysis) return;
+  const analysis = lastAnalysis.analysis || JSON.stringify(lastAnalysis);
+  try {
+    await fetch('/data/knowledge', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        prompt: analysis,
+        type: 'reference',
+        tags: ['学习材料', '提炼结果'],
+        rating: 0
+      })
+    });
+    showToast('已存入知识库', 'success');
+  } catch (e) { showToast('保存失败', 'error'); }
+}
+
+// ── Toast ──
+let toastTimer;
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast'; }, 3000);
+}
+
+loadMaterials();
+</script>
+</body>
+</html>

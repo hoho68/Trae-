@@ -4,7 +4,11 @@
     { "id": "feishu", "type": "remote" },
     { "id": "wechat", "type": "remote" },
     { "id": "rewrite", "type": "local" },
-    { "id": "metrics", "type": "local" }
+    { "id": "metrics", "type": "local" },
+    { "id": "processing", "type": "remote" },
+    { "id": "data", "type": "local" },
+    { "id": "content", "type": "remote" },
+    { "id": "webhook", "type": "local" }
   ],
   "skills": [
     { "id": "platform:search:douyin", "provider": "douyin", "tags": ["douyin","search"] },
@@ -17,6 +21,20 @@
     { "id": "analytics:metrics:aggregate", "provider": "metrics", "tags": ["metrics"] },
     { "id": "feishu:bitable:write", "provider": "feishu", "tags": ["feishu","bitable"], "defaults": { "appId": "${ENV:FEISHU_APP_ID}", "appSecret": "${ENV:FEISHU_APP_SECRET}", "appToken": "${ENV:FEISHU_BITABLE_APP_TOKEN}", "tableId": "${ENV:FEISHU_BITABLE_TABLE_ID}" } },
     { "id": "feishu:drive:upload", "provider": "feishu", "tags": ["feishu","drive"], "defaults": { "folder": "${ENV:FEISHU_DRIVE_FOLDER_TOKEN}" } },
-    { "id": "feishu:notify:send", "provider": "feishu", "tags": ["feishu","notify"], "defaults": { "webhookUrl": "${ENV:FEISHU_WEBHOOK_URL}" } }
+    { "id": "feishu:notify:send", "provider": "feishu", "tags": ["feishu","notify"], "defaults": { "webhookUrl": "${ENV:FEISHU_WEBHOOK_URL}" } },
+    { "id": "content:summarize:default", "provider": "processing", "tags": ["text-processing","summarization"] },
+    { "id": "content:keyword:extract", "provider": "processing", "tags": ["text-processing","keyword"] },
+    { "id": "content:sentiment:analyze", "provider": "processing", "tags": ["text-processing","sentiment"] },
+    { "id": "content:classify:default", "provider": "processing", "tags": ["text-processing","classify"] },
+    { "id": "data:convert:csv-json", "provider": "data", "tags": ["data","conversion"] },
+    { "id": "data:validate:default", "provider": "data", "tags": ["data","validation"] },
+    { "id": "data:aggregate:default", "provider": "data", "tags": ["data","aggregation"] },
+    { "id": "data:report:generate", "provider": "data", "tags": ["data","reporting"] },
+    { "id": "content:title:generate", "provider": "content", "tags": ["content","title"] },
+    { "id": "content:description:generate", "provider": "content", "tags": ["content","description"] },
+    { "id": "content:chat:default", "provider": "content", "tags": ["content","chat"] },
+    { "id": "content:seo:optimize", "provider": "content", "tags": ["content","seo"] },
+    { "id": "content:copywriting:generate", "provider": "content", "tags": ["content","copywriting"] },
+    { "id": "notify:webhook:trigger", "provider": "webhook", "tags": ["webhook","notification"] }
   ]
 }

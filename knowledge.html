@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识库 — 致盛出海</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; min-height: 100vh; }
+
+/* Nav */
+.topnav { display: flex; align-items: center; background: #1a1d2e; border-bottom: 1px solid #2d3148; padding: 0 24px; height: 52px; }
+.nav-brand { font-size: 15px; font-weight: 700; color: #a78bfa; margin-right: 32px; letter-spacing: .5px; }
+.nav-link { color: #94a3b8; text-decoration: none; font-size: 13px; padding: 0 14px; height: 52px; display: flex; align-items: center; border-bottom: 2px solid transparent; transition: all .2s; }
+.nav-link:hover { color: #e2e8f0; }
+.nav-link.active { color: #a78bfa; border-bottom-color: #a78bfa; }
+
+/* Page layout */
+.page { max-width: 1200px; margin: 0 auto; padding: 28px 24px; }
+
+/* Toolbar */
+.toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.toolbar-title { font-size: 20px; font-weight: 700; color: #e2e8f0; flex-shrink: 0; }
+.toolbar-count { font-size: 13px; color: #64748b; }
+.search-box { flex: 1; min-width: 200px; position: relative; }
+.search-box input { width: 100%; background: #1a1d2e; border: 1px solid #2d3148; border-radius: 9px; color: #e2e8f0; padding: 8px 12px 8px 34px; font-size: 13px; }
+.search-box input:focus { outline: none; border-color: #7c3aed; }
+.search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #475569; font-size: 14px; pointer-events: none; }
+.filter-row { display: flex; gap: 6px; align-items: center; }
+.filter-pill { font-size: 12px; padding: 5px 14px; border-radius: 20px; border: 1px solid #2d3148; color: #94a3b8; cursor: pointer; background: transparent; transition: all .15s; }
+.filter-pill:hover { border-color: #7c3aed; color: #a78bfa; }
+.filter-pill.active { background: #2d1f6e; border-color: #7c3aed; color: #a78bfa; }
+
+/* Grid layout */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+
+/* Knowledge card */
+.kb-card { background: #1a1d2e; border: 1px solid #2d3148; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s; }
+.kb-card:hover { border-color: #475569; }
+.kb-card-header { display: flex; align-items: center; justify-content: space-between; }
+.kb-type-badge { font-size: 11px; padding: 2px 9px; border-radius: 10px; font-weight: 500; }
+.type-image { background: #1e3a5f; color: #7dd3fc; }
+.type-video { background: #2d1f6e; color: #a78bfa; }
+.type-reference { background: #052e16; color: #86efac; }
+.type-other { background: #1c1917; color: #a8a29e; }
+.kb-stars { color: #f59e0b; font-size: 13px; letter-spacing: 1px; }
+.kb-prompt { font-size: 13px; color: #cbd5e1; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; word-break: break-all; }
+.kb-prompt.expanded { -webkit-line-clamp: unset; }
+.kb-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.kb-tag { font-size: 11px; background: #0f1117; border: 1px solid #2d3148; color: #64748b; padding: 2px 8px; border-radius: 6px; cursor: pointer; }
+.kb-tag:hover { border-color: #7c3aed; color: #a78bfa; }
+.kb-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #2d3148; padding-top: 10px; }
+.kb-meta { font-size: 11px; color: #475569; }
+.kb-actions { display: flex; gap: 6px; }
+.btn-xs { font-size: 11px; padding: 3px 10px; border-radius: 6px; border: none; cursor: pointer; transition: all .15s; }
+.btn-copy { background: #1e293b; color: #94a3b8; }
+.btn-copy:hover { background: #334155; }
+.btn-delete { background: #450a0a; color: #fca5a5; }
+.btn-delete:hover { background: #7f1d1d; }
+.btn-expand { background: transparent; color: #64748b; border: 1px solid #2d3148; }
+.btn-expand:hover { border-color: #475569; color: #94a3b8; }
+
+/* Project filter section */
+.proj-filter { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.proj-pill { font-size: 11px; padding: 3px 10px; border-radius: 12px; border: 1px solid #2d3148; color: #64748b; cursor: pointer; transition: all .15s; }
+.proj-pill:hover { border-color: #7c3aed; color: #a78bfa; }
+.proj-pill.active { background: #1e1b4b; border-color: #4338ca; color: #818cf8; }
+
+/* Empty */
+.empty-state { grid-column: 1/-1; text-align: center; padding: 60px 20px; }
+.empty-icon { font-size: 48px; margin-bottom: 12px; }
+.empty-text { font-size: 14px; color: #64748b; }
+.empty-hint { font-size: 12px; color: #475569; margin-top: 6px; }
+
+/* Stats bar */
+.stats-bar { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
+.stat-item { background: #1a1d2e; border: 1px solid #2d3148; border-radius: 9px; padding: 10px 16px; }
+.stat-val { font-size: 20px; font-weight: 700; color: #a78bfa; }
+.stat-label { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+/* Toast */
+.toast { position: fixed; bottom: 24px; right: 24px; background: #1e2035; border: 1px solid #2d3148; color: #e2e8f0; padding: 10px 16px; border-radius: 8px; font-size: 13px; z-index: 200; transform: translateY(80px); opacity: 0; transition: all .3s; }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { border-color: #166534; color: #86efac; }
+.toast.error { border-color: #7f1d1d; color: #fca5a5; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="nav-brand">致盛出海</span>
+  <a href="/dashboard" class="nav-link">技能测试</a>
+  <a href="/projects" class="nav-link">项目资产</a>
+  <a href="/prompt-studio" class="nav-link">提示词工作台</a>
+  <a href="/knowledge" class="nav-link active">知识库</a>
+  <a href="/learning" class="nav-link">学习中心</a>
+</nav>
+
+<div class="page">
+  <!-- Stats -->
+  <div class="stats-bar" id="statsBar"></div>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <span class="toolbar-title">知识库</span>
+    <span class="toolbar-count" id="countLabel"></span>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" placeholder="搜索提示词、标签..." oninput="applyFilters()" />
+    </div>
+    <div class="filter-row">
+      <button class="filter-pill active" data-type="" onclick="setTypeFilter(this, '')">全部</button>
+      <button class="filter-pill" data-type="image" onclick="setTypeFilter(this, 'image')">🖼 图片</button>
+      <button class="filter-pill" data-type="video" onclick="setTypeFilter(this, 'video')">🎬 视频</button>
+      <button class="filter-pill" data-type="reference" onclick="setTypeFilter(this, 'reference')">📚 参考</button>
+    </div>
+    <div class="filter-row">
+      <span style="font-size:12px;color:#64748b;">评分≥</span>
+      <select id="ratingFilter" onchange="applyFilters()" style="background:#1a1d2e;border:1px solid #2d3148;border-radius:7px;color:#e2e8f0;padding:5px 8px;font-size:12px;">
+        <option value="0">全部</option>
+        <option value="3">3星+</option>
+        <option value="4">4星+</option>
+        <option value="5">5星</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Project filter -->
+  <div class="proj-filter" id="projFilter" style="margin-bottom:16px;"></div>
+
+  <!-- Grid -->
+  <div class="grid" id="kbGrid">
+    <div class="empty-state">
+      <div class="empty-icon">📚</div>
+      <div class="empty-text">加载中...</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let allItems = [];
+let projects = [];
+let activeType = '';
+let activeProject = '';
+let expandedIds = new Set();
+
+async function init() {
+  await Promise.all([loadKb(), loadProjects()]);
+}
+
+async function loadKb() {
+  try {
+    allItems = await fetch('/data/knowledge').then(r => r.json());
+    // Sort by rating desc, then date desc
+    allItems.sort((a, b) => (b.rating || 0) - (a.rating || 0) || new Date(b.createdAt) - new Date(a.createdAt));
+    renderStats();
+    applyFilters();
+  } catch (e) {
+    document.getElementById('kbGrid').innerHTML = '<div class="empty-state"><div class="empty-text" style="color:#f87171;">加载失败</div></div>';
+  }
+}
+
+async function loadProjects() {
+  try {
+    projects = await fetch('/data/projects').then(r => r.json());
+    renderProjFilter();
+  } catch {}
+}
+
+function renderStats() {
+  const total = allItems.length;
+  const imageCount = allItems.filter(i => i.type === 'image').length;
+  const videoCount = allItems.filter(i => i.type === 'video').length;
+  const highRated = allItems.filter(i => (i.rating || 0) >= 4).length;
+  document.getElementById('statsBar').innerHTML = `
+    <div class="stat-item"><div class="stat-val">${total}</div><div class="stat-label">总条目</div></div>
+    <div class="stat-item"><div class="stat-val">${imageCount}</div><div class="stat-label">图片提示词</div></div>
+    <div class="stat-item"><div class="stat-val">${videoCount}</div><div class="stat-label">视频提示词</div></div>
+    <div class="stat-item"><div class="stat-val">${highRated}</div><div class="stat-label">4星以上优秀</div></div>
+  `;
+}
+
+function renderProjFilter() {
+  const el = document.getElementById('projFilter');
+  if (!projects.length) { el.innerHTML = ''; return; }
+  el.innerHTML = '<span style="font-size:11px;color:#64748b;">项目：</span>' +
+    `<span class="proj-pill active" data-proj="" onclick="setProjFilter(this, '')">全部</span>` +
+    projects.map(p => `<span class="proj-pill" data-proj="${p.id}" onclick="setProjFilter(this, '${p.id}')">${p.name}</span>`).join('');
+}
+
+function setTypeFilter(el, type) {
+  activeType = type;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function setProjFilter(el, projId) {
+  activeProject = projId;
+  document.querySelectorAll('.proj-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const minRating = parseInt(document.getElementById('ratingFilter').value) || 0;
+
+  let items = allItems;
+  if (activeType) items = items.filter(i => i.type === activeType);
+  if (activeProject) items = items.filter(i => i.projectId === activeProject);
+  if (minRating) items = items.filter(i => (i.rating || 0) >= minRating);
+  if (q) items = items.filter(i =>
+    i.prompt.toLowerCase().includes(q) ||
+    (i.tags || []).some(t => t.toLowerCase().includes(q))
+  );
+
+  document.getElementById('countLabel').textContent = `共 ${items.length} 条`;
+  renderGrid(items);
+}
+
+function renderGrid(items) {
+  const el = document.getElementById('kbGrid');
+  if (!items.length) {
+    el.innerHTML = `<div class="empty-state">
+      <div class="empty-icon">📭</div>
+      <div class="empty-text">没有找到匹配的提示词</div>
+      <div class="empty-hint">去提示词工作台生成并保存，或在学习中心导入素材</div>
+    </div>`;
+    return;
+  }
+  el.innerHTML = items.map(item => {
+    const typeClass = { image: 'type-image', video: 'type-video', reference: 'type-reference' }[item.type] || 'type-other';
+    const typeLabel = { image: '🖼 图片', video: '🎬 视频', reference: '📚 参考' }[item.type] || item.type;
+    const stars = item.rating ? '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating) : '☆☆☆☆☆';
+    const isExpanded = expandedIds.has(item.id);
+    const projName = item.projectId ? (projects.find(p => p.id === item.projectId) || {}).name : '';
+    const date = formatDate(item.createdAt);
+    return `
+    <div class="kb-card" id="card-${item.id}">
+      <div class="kb-card-header">
+        <span class="kb-type-badge ${typeClass}">${typeLabel}</span>
+        <span class="kb-stars">${stars}</span>
+      </div>
+      <div class="kb-prompt ${isExpanded ? 'expanded' : ''}" id="prompt-${item.id}">${escHtml(item.prompt)}</div>
+      ${item.tags && item.tags.length ? `
+        <div class="kb-tags">
+          ${item.tags.map(t => `<span class="kb-tag" onclick="filterByTag('${escHtml(t)}')">${escHtml(t)}</span>`).join('')}
+        </div>` : ''}
+      <div class="kb-footer">
+        <div class="kb-meta">${date}${projName ? ' · ' + projName : ''}</div>
+        <div class="kb-actions">
+          <button class="btn-xs btn-expand" onclick="toggleExpand('${item.id}')">${isExpanded ? '收起' : '展开'}</button>
+          <button class="btn-xs btn-copy" onclick="copyItem('${item.id}')">复制</button>
+          <button class="btn-xs btn-delete" onclick="deleteItem('${item.id}')">删除</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleExpand(id) {
+  if (expandedIds.has(id)) expandedIds.delete(id);
+  else expandedIds.add(id);
+  applyFilters();
+}
+
+function filterByTag(tag) {
+  document.getElementById('searchInput').value = tag;
+  applyFilters();
+}
+
+function copyItem(id) {
+  const item = allItems.find(i => i.id === id);
+  if (!item) return;
+  navigator.clipboard.writeText(item.prompt).then(() => showToast('已复制到剪贴板', 'success'));
+}
+
+async function deleteItem(id) {
+  if (!confirm('确定删除此条知识库记录？')) return;
+  try {
+    const r = await fetch(`/data/knowledge/${id}`, { method: 'DELETE' });
+    if (!r.ok) throw new Error();
+    allItems = allItems.filter(i => i.id !== id);
+    renderStats();
+    applyFilters();
+    showToast('已删除', 'success');
+  } catch { showToast('删除失败', 'error'); }
+}
+
+function escHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function formatDate(iso) {
+  try { return new Date(iso).toLocaleString('zh-CN', { month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' }); }
+  catch { return iso; }
+}
+
+let toastTimer;
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast'; }, 2800);
+}
+
+init();
+</script>
+</body>
+</html>

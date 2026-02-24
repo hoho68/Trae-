@@ -1,0 +1,58 @@
+[
+  {
+    "id": "s1",
+    "name": "赛博朋克",
+    "name_en": "Cyberpunk",
+    "keywords": "cyberpunk, neon lights, futuristic city, dark atmosphere, rain-soaked streets",
+    "category": "genre"
+  },
+  {
+    "id": "s2",
+    "name": "电影感",
+    "name_en": "Cinematic",
+    "keywords": "cinematic, film grain, anamorphic lens flare, depth of field, 2.39:1 aspect ratio",
+    "category": "quality"
+  },
+  {
+    "id": "s3",
+    "name": "武侠古风",
+    "name_en": "Wuxia",
+    "keywords": "ancient Chinese martial arts, ink wash painting style, mountain mist, bamboo forest, traditional costume",
+    "category": "genre"
+  },
+  {
+    "id": "s4",
+    "name": "写实人像",
+    "name_en": "Realistic Portrait",
+    "keywords": "photorealistic, 8K, ultra-detailed skin texture, natural lighting, RAW photo",
+    "category": "style"
+  },
+  {
+    "id": "s5",
+    "name": "插画风格",
+    "name_en": "Illustration",
+    "keywords": "digital illustration, flat design, vibrant colors, clean lines, concept art",
+    "category": "style"
+  },
+  {
+    "id": "s6",
+    "name": "黑色电影",
+    "name_en": "Film Noir",
+    "keywords": "film noir, high contrast black and white, hard shadows, mysterious atmosphere, 1940s",
+    "category": "genre"
+  },
+  {
+    "id": "s7",
+    "name": "吉卜力风",
+    "name_en": "Ghibli Style",
+    "keywords": "Studio Ghibli style, hand-drawn animation, lush nature, warm tones, whimsical",
+    "category": "style"
+  },
+  {
+    "id": "s8",
+    "name": "奢华广告",
+    "name_en": "Luxury Ad",
+    "keywords": "luxury brand photography, pristine white background, product highlight, premium texture, editorial",
+    "category": "commercial"
+  }
+]

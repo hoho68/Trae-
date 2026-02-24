@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目资产管理 — 致盛出海</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; min-height: 100vh; }
+
+/* Nav */
+.topnav { display: flex; align-items: center; gap: 0; background: #1a1d2e; border-bottom: 1px solid #2d3148; padding: 0 24px; height: 52px; }
+.nav-brand { font-size: 15px; font-weight: 700; color: #a78bfa; margin-right: 32px; letter-spacing: .5px; }
+.nav-link { color: #94a3b8; text-decoration: none; font-size: 13px; padding: 0 14px; height: 52px; display: flex; align-items: center; border-bottom: 2px solid transparent; transition: all .2s; }
+.nav-link:hover { color: #e2e8f0; }
+.nav-link.active { color: #a78bfa; border-bottom-color: #a78bfa; }
+
+/* Layout */
+.main { display: flex; height: calc(100vh - 52px); }
+
+/* Sidebar: project list */
+.sidebar { width: 260px; background: #13151f; border-right: 1px solid #2d3148; display: flex; flex-direction: column; }
+.sidebar-header { padding: 16px; border-bottom: 1px solid #2d3148; display: flex; align-items: center; justify-content: space-between; }
+.sidebar-title { font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+.btn-icon { background: #7c3aed; border: none; color: #fff; width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+.btn-icon:hover { background: #6d28d9; }
+.project-list { flex: 1; overflow-y: auto; padding: 8px; }
+.project-item { padding: 10px 12px; border-radius: 8px; cursor: pointer; transition: all .15s; margin-bottom: 4px; }
+.project-item:hover { background: #1e2035; }
+.project-item.active { background: #2d1f6e; border: 1px solid #7c3aed; }
+.project-name { font-size: 13px; font-weight: 600; color: #e2e8f0; }
+.project-meta { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+/* Content area */
+.content { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Empty state */
+.empty-state { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #64748b; }
+.empty-icon { font-size: 48px; }
+.empty-text { font-size: 14px; }
+
+/* Project detail */
+.project-detail { flex: 1; overflow-y: auto; padding: 24px; }
+.detail-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
+.detail-title { font-size: 20px; font-weight: 700; color: #e2e8f0; }
+.detail-subtitle { font-size: 13px; color: #64748b; margin-top: 4px; }
+.btn-row { display: flex; gap: 8px; }
+.btn { padding: 7px 16px; border-radius: 8px; border: none; font-size: 13px; font-weight: 500; cursor: pointer; transition: all .15s; }
+.btn-primary { background: #7c3aed; color: #fff; }
+.btn-primary:hover { background: #6d28d9; }
+.btn-danger { background: #7f1d1d; color: #fca5a5; }
+.btn-danger:hover { background: #991b1b; }
+.btn-outline { background: transparent; border: 1px solid #2d3148; color: #94a3b8; }
+.btn-outline:hover { border-color: #7c3aed; color: #a78bfa; }
+
+/* Section */
+.section { background: #1a1d2e; border: 1px solid #2d3148; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.section-title { font-size: 13px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field.full { grid-column: 1 / -1; }
+.field label { font-size: 11px; color: #64748b; font-weight: 500; }
+.field input, .field textarea, .field select { background: #0f1117; border: 1px solid #2d3148; border-radius: 8px; color: #e2e8f0; padding: 8px 10px; font-size: 13px; font-family: inherit; }
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: #7c3aed; }
+.field textarea { resize: vertical; min-height: 72px; }
+
+/* Character cards */
+.char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.char-card { background: #0f1117; border: 1px solid #2d3148; border-radius: 10px; padding: 14px; }
+.char-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.char-name { font-size: 14px; font-weight: 600; color: #e2e8f0; }
+.char-role { font-size: 11px; background: #2d1f6e; color: #a78bfa; padding: 2px 8px; border-radius: 10px; }
+.char-field { font-size: 12px; color: #94a3b8; margin-bottom: 6px; }
+.char-field span { color: #64748b; }
+.char-anchors { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.anchor-tag { font-size: 11px; background: #1e293b; border: 1px solid #334155; color: #94a3b8; padding: 2px 8px; border-radius: 6px; }
+.char-actions { display: flex; gap: 6px; margin-top: 10px; }
+
+/* Preset pills */
+.preset-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset-pill { font-size: 12px; padding: 4px 12px; border-radius: 20px; border: 1px solid #2d3148; color: #94a3b8; cursor: default; }
+.preset-pill.selected { background: #2d1f6e; border-color: #7c3aed; color: #a78bfa; }
+
+/* Modal */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 100; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: #1a1d2e; border: 1px solid #2d3148; border-radius: 14px; width: 520px; max-height: 80vh; overflow-y: auto; padding: 24px; }
+.modal-title { font-size: 16px; font-weight: 700; color: #e2e8f0; margin-bottom: 20px; }
+.modal-footer { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; }
+
+/* Toast */
+.toast { position: fixed; bottom: 24px; right: 24px; background: #1e2035; border: 1px solid #2d3148; color: #e2e8f0; padding: 10px 16px; border-radius: 8px; font-size: 13px; z-index: 200; transform: translateY(80px); opacity: 0; transition: all .3s; }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { border-color: #166534; color: #86efac; }
+.toast.error { border-color: #7f1d1d; color: #fca5a5; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="nav-brand">致盛出海</span>
+  <a href="/dashboard" class="nav-link">技能测试</a>
+  <a href="/projects" class="nav-link active">项目资产</a>
+  <a href="/prompt-studio" class="nav-link">提示词工作台</a>
+  <a href="/knowledge" class="nav-link">知识库</a>
+  <a href="/learning" class="nav-link">学习中心</a>
+</nav>
+
+<div class="main">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">项目列表</span>
+      <button class="btn-icon" onclick="openNewProject()" title="新建项目">+</button>
+    </div>
+    <div class="project-list" id="projectList">
+      <div style="padding:16px;font-size:12px;color:#64748b;">加载中...</div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content" id="content">
+    <div class="empty-state">
+      <div class="empty-icon">🎬</div>
+      <div class="empty-text">选择左侧项目或新建一个项目</div>
+    </div>
+  </div>
+</div>
+
+<!-- New/Edit Project Modal -->
+<div class="modal-overlay" id="projectModal">
+  <div class="modal">
+    <div class="modal-title" id="projectModalTitle">新建项目</div>
+    <div class="field-grid">
+      <div class="field"><label>项目 ID *</label><input id="pId" placeholder="如 proj-001" /></div>
+      <div class="field"><label>类型</label>
+        <select id="pType">
+          <option>短片</option><option>广告</option><option>MV</option><option>纪录片</option><option>其他</option>
+        </select>
+      </div>
+      <div class="field full"><label>项目名称 *</label><input id="pName" placeholder="项目显示名称" /></div>
+      <div class="field full"><label>世界观设定</label><textarea id="pWorld" placeholder="描述场景世界观、时代、氛围..." rows="2"></textarea></div>
+      <div class="field full"><label>描述</label><textarea id="pDesc" placeholder="项目简介..." rows="2"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('projectModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveProject()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- New/Edit Character Modal -->
+<div class="modal-overlay" id="charModal">
+  <div class="modal">
+    <div class="modal-title" id="charModalTitle">添加角色</div>
+    <input type="hidden" id="charEditId" />
+    <div class="field-grid">
+      <div class="field"><label>角色 ID *</label><input id="cId" placeholder="如 char-001" /></div>
+      <div class="field"><label>角色名称 *</label><input id="cName" placeholder="角色姓名" /></div>
+      <div class="field"><label>身份/职能</label><input id="cRole" placeholder="如 女主角、配角" /></div>
+      <div class="field"><label>年龄外貌</label><input id="cApp" placeholder="如 28岁东方女性，163cm" /></div>
+      <div class="field full"><label>服装描述</label><textarea id="cCostume" placeholder="服装锚点描述..." rows="2"></textarea></div>
+      <div class="field full"><label>表情/气质</label><input id="cExpr" placeholder="如 冷静、坚定、疑惑" /></div>
+      <div class="field full"><label>一致性锚点（每行一条）</label><textarea id="cAnchors" placeholder="黑色风衣是服装锚点&#10;冷静眼神是表情锚点" rows="3"></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('charModal')">取消</button>
+      <button class="btn btn-primary" onclick="saveCharacter()">保存</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let projects = [];
+let currentProject = null;
+let characters = [];
+let presets = { styles: [], lighting: [], shots: [] };
+let editingProjectId = null; // null = create, string = edit existing
+
+// ── Init ──
+async function init() {
+  await loadPresets();
+  await loadProjects();
+}
+
+async function loadPresets() {
+  try {
+    const [s, l, sh] = await Promise.all([
+      fetch('/data/presets?type=styles').then(r => r.json()),
+      fetch('/data/presets?type=lighting').then(r => r.json()),
+      fetch('/data/presets?type=shots').then(r => r.json())
+    ]);
+    presets.styles = s; presets.lighting = l; presets.shots = sh;
+  } catch (e) { console.error(e); }
+}
+
+async function loadProjects() {
+  try {
+    projects = await fetch('/data/projects').then(r => r.json());
+    renderSidebar();
+  } catch (e) {
+    document.getElementById('projectList').innerHTML = '<div style="padding:16px;font-size:12px;color:#f87171;">加载失败</div>';
+  }
+}
+
+function renderSidebar() {
+  const el = document.getElementById('projectList');
+  if (!projects.length) {
+    el.innerHTML = '<div style="padding:16px;font-size:12px;color:#64748b;">暂无项目，点击 + 新建</div>';
+    return;
+  }
+  el.innerHTML = projects.map(p => `
+    <div class="project-item ${currentProject && currentProject.id === p.id ? 'active' : ''}"
+         onclick="selectProject('${p.id}')">
+      <div class="project-name">${p.name}</div>
+      <div class="project-meta">${p.type || ''} · ${(p.stylePreset||[]).join(', ') || '无风格'}</div>
+    </div>
+  `).join('');
+}
+
+async function selectProject(id) {
+  currentProject = projects.find(p => p.id === id);
+  renderSidebar();
+  await loadCharacters(id);
+  renderProjectDetail();
+}
+
+async function loadCharacters(projectId) {
+  try {
+    characters = await fetch(`/data/projects/${projectId}/characters`).then(r => r.json());
+  } catch (e) { characters = []; }
+}
+
+function renderProjectDetail() {
+  const p = currentProject;
+  const stylePreset = p.stylePreset || [];
+  const styleOptions = presets.styles.map(s =>
+    `<span class="preset-pill ${stylePreset.includes(s.name) ? 'selected' : ''}">${s.name}</span>`
+  ).join('');
+
+  document.getElementById('content').innerHTML = `
+    <div class="project-detail">
+      <div class="detail-header">
+        <div>
+          <div class="detail-title">${p.name}</div>
+          <div class="detail-subtitle">${p.type || '未分类'} · ID: ${p.id}</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-outline" onclick="openEditProject()">编辑项目</button>
+          <button class="btn btn-danger" onclick="deleteProject('${p.id}')">删除</button>
+        </div>
+      </div>
+
+      <!-- Project info -->
+      <div class="section">
+        <div class="section-title">基本信息</div>
+        <div class="field-grid">
+          <div class="field"><label>描述</label><div style="font-size:13px;color:#94a3b8;">${p.description || '—'}</div></div>
+          <div class="field"><label>世界观</label><div style="font-size:13px;color:#94a3b8;">${p.worldSetting || '—'}</div></div>
+        </div>
+      </div>
+
+      <!-- Style presets -->
+      <div class="section">
+        <div class="section-title">风格预设 <span style="font-size:11px;color:#475569;font-weight:400;text-transform:none;">（在编辑中修改）</span></div>
+        <div class="preset-row">${styleOptions || '<span style="font-size:13px;color:#475569;">暂无风格</span>'}</div>
+      </div>
+
+      <!-- Characters -->
+      <div class="section">
+        <div class="section-title">
+          角色资产
+          <button class="btn btn-primary" style="padding:4px 12px;font-size:12px;" onclick="openAddChar()">+ 添加角色</button>
+        </div>
+        <div class="char-grid" id="charGrid">
+          ${renderCharCards()}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderCharCards() {
+  if (!characters.length) return '<div style="font-size:13px;color:#475569;">暂无角色，点击添加角色</div>';
+  return characters.map(c => `
+    <div class="char-card">
+      <div class="char-card-header">
+        <span class="char-name">${c.name}</span>
+        <span class="char-role">${c.role || '角色'}</span>
+      </div>
+      <div class="char-field"><span>外貌：</span>${c.appearance || '—'}</div>
+      <div class="char-field"><span>服装：</span>${c.costume || '—'}</div>
+      <div class="char-field"><span>气质：</span>${c.expressions || '—'}</div>
+      ${(c.anchors && c.anchors.length) ? `
+        <div class="char-anchors">
+          ${c.anchors.map(a => `<span class="anchor-tag">${a}</span>`).join('')}
+        </div>` : ''}
+      <div class="char-actions">
+        <button class="btn btn-outline" style="font-size:11px;padding:4px 10px;" onclick="openEditChar('${c.id}')">编辑</button>
+        <button class="btn btn-danger" style="font-size:11px;padding:4px 10px;" onclick="deleteChar('${c.id}')">删除</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── Project CRUD ──
+function openNewProject() {
+  editingProjectId = null;
+  document.getElementById('projectModalTitle').textContent = '新建项目';
+  document.getElementById('pId').value = 'proj-' + Date.now().toString().slice(-5);
+  document.getElementById('pName').value = '';
+  document.getElementById('pType').value = '短片';
+  document.getElementById('pWorld').value = '';
+  document.getElementById('pDesc').value = '';
+  document.getElementById('pId').disabled = false;
+  openModal('projectModal');
+}
+
+function openEditProject() {
+  const p = currentProject;
+  editingProjectId = p.id;
+  document.getElementById('projectModalTitle').textContent = '编辑项目';
+  document.getElementById('pId').value = p.id;
+  document.getElementById('pId').disabled = true;
+  document.getElementById('pName').value = p.name || '';
+  document.getElementById('pType').value = p.type || '短片';
+  document.getElementById('pWorld').value = p.worldSetting || '';
+  document.getElementById('pDesc').value = p.description || '';
+  openModal('projectModal');
+}
+
+async function saveProject() {
+  const id = document.getElementById('pId').value.trim();
+  const name = document.getElementById('pName').value.trim();
+  if (!id || !name) return showToast('ID 和名称为必填项', 'error');
+
+  const body = {
+    id,
+    name,
+    type: document.getElementById('pType').value,
+    worldSetting: document.getElementById('pWorld').value.trim(),
+    description: document.getElementById('pDesc').value.trim()
+  };
+
+  try {
+    if (editingProjectId) {
+      // Update
+      const r = await fetch(`/data/projects/${editingProjectId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error((await r.json()).error);
+      showToast('项目已更新', 'success');
+    } else {
+      // Create
+      const r = await fetch('/data/projects', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error((await r.json()).error);
+      showToast('项目已创建', 'success');
+    }
+    closeModal('projectModal');
+    await loadProjects();
+    if (editingProjectId) {
+      currentProject = projects.find(p => p.id === editingProjectId);
+      renderProjectDetail();
+    } else {
+      selectProject(id);
+    }
+  } catch (e) {
+    showToast('错误: ' + e.message, 'error');
+  }
+}
+
+async function deleteProject(id) {
+  if (!confirm(`确定删除项目「${currentProject.name}」？此操作不可恢复。`)) return;
+  try {
+    await fetch(`/data/projects/${id}`, { method: 'DELETE' });
+    currentProject = null;
+    characters = [];
+    document.getElementById('content').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🎬</div>
+        <div class="empty-text">选择左侧项目或新建一个项目</div>
+      </div>`;
+    await loadProjects();
+    showToast('项目已删除', 'success');
+  } catch (e) { showToast('删除失败', 'error'); }
+}
+
+// ── Character CRUD ──
+function openAddChar() {
+  document.getElementById('charModalTitle').textContent = '添加角色';
+  document.getElementById('charEditId').value = '';
+  ['cId','cName','cRole','cApp','cCostume','cExpr','cAnchors'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('cId').disabled = false;
+  document.getElementById('cId').value = 'char-' + Date.now().toString().slice(-4);
+  openModal('charModal');
+}
+
+function openEditChar(charId) {
+  const c = characters.find(ch => ch.id === charId);
+  if (!c) return;
+  document.getElementById('charModalTitle').textContent = '编辑角色';
+  document.getElementById('charEditId').value = charId;
+  document.getElementById('cId').value = c.id; document.getElementById('cId').disabled = true;
+  document.getElementById('cName').value = c.name || '';
+  document.getElementById('cRole').value = c.role || '';
+  document.getElementById('cApp').value = c.appearance || '';
+  document.getElementById('cCostume').value = c.costume || '';
+  document.getElementById('cExpr').value = c.expressions || '';
+  document.getElementById('cAnchors').value = (c.anchors || []).join('\n');
+  openModal('charModal');
+}
+
+async function saveCharacter() {
+  const editId = document.getElementById('charEditId').value;
+  const id = document.getElementById('cId').value.trim();
+  const name = document.getElementById('cName').value.trim();
+  if (!id || !name) return showToast('ID 和名称为必填项', 'error');
+
+  const anchorsRaw = document.getElementById('cAnchors').value.trim();
+  const body = {
+    id,
+    name,
+    role: document.getElementById('cRole').value.trim(),
+    appearance: document.getElementById('cApp').value.trim(),
+    costume: document.getElementById('cCostume').value.trim(),
+    expressions: document.getElementById('cExpr').value.trim(),
+    anchors: anchorsRaw ? anchorsRaw.split('\n').map(s => s.trim()).filter(Boolean) : []
+  };
+
+  try {
+    const projId = currentProject.id;
+    if (editId) {
+      const r = await fetch(`/data/projects/${projId}/characters/${editId}`, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error((await r.json()).error);
+      showToast('角色已更新', 'success');
+    } else {
+      const r = await fetch(`/data/projects/${projId}/characters`, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error((await r.json()).error);
+      showToast('角色已添加', 'success');
+    }
+    closeModal('charModal');
+    await loadCharacters(projId);
+    document.getElementById('charGrid').innerHTML = renderCharCards();
+  } catch (e) {
+    showToast('错误: ' + e.message, 'error');
+  }
+}
+
+async function deleteChar(charId) {
+  const c = characters.find(ch => ch.id === charId);
+  if (!confirm(`确定删除角色「${c ? c.name : charId}」？`)) return;
+  try {
+    await fetch(`/data/projects/${currentProject.id}/characters/${charId}`, { method: 'DELETE' });
+    await loadCharacters(currentProject.id);
+    document.getElementById('charGrid').innerHTML = renderCharCards();
+    showToast('角色已删除', 'success');
+  } catch (e) { showToast('删除失败', 'error'); }
+}
+
+// ── Helpers ──
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+let toastTimer;
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast'; }, 2800);
+}
+
+// Close modal on backdrop click
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+});
+
+init();
+</script>
+</body>
+</html>

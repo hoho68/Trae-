@@ -1,0 +1,44 @@
+[
+  {
+    "id": "sh1",
+    "name": "固定镜头",
+    "name_en": "Static Shot",
+    "keywords": "static camera, locked off shot, tripod mounted, stable composition"
+  },
+  {
+    "id": "sh2",
+    "name": "推镜",
+    "name_en": "Push In",
+    "keywords": "slow dolly in, camera moves forward, subject grows larger, intimate feel"
+  },
+  {
+    "id": "sh3",
+    "name": "拉镜",
+    "name_en": "Pull Back",
+    "keywords": "camera pulls back, reveals environment, wide reveal shot"
+  },
+  {
+    "id": "sh4",
+    "name": "环绕镜头",
+    "name_en": "Orbit",
+    "keywords": "360 degree orbit around subject, rotating camera, dynamic circular motion"
+  },
+  {
+    "id": "sh5",
+    "name": "跟拍",
+    "name_en": "Follow Shot",
+    "keywords": "camera follows subject, tracking shot, maintains distance, dynamic movement"
+  },
+  {
+    "id": "sh6",
+    "name": "航拍俯视",
+    "name_en": "Aerial Top Down",
+    "keywords": "aerial shot, birds eye view, drone footage, top-down perspective"
+  },
+  {
+    "id": "sh7",
+    "name": "低角度仰视",
+    "name_en": "Low Angle",
+    "keywords": "low angle shot, looking up, ground level camera, heroic perspective"
+  }
+]

@@ -8,6 +8,8 @@
     "packages/platforms/*",
     "packages/processing/*",
     "packages/analytics/*",
+    "packages/content/*",
+    "packages/data/*",
     "packages/workflow",
     "packages/datastore"
   ],
@@ -17,6 +19,9 @@
     "dev": "tsc -b --watch",
     "start": "npm run build && node packages/server/dist/index.js",
     "cli": "npm run build && node packages/cli/dist/index.js",
+    "evomap:once": "node scripts/evomap/sidecar.mjs",
+    "evomap:loop": "node scripts/evomap/sidecar.mjs --loop",
+    "evomap:runner": "node scripts/evomap/runner.mjs",
     "lint": "tsc --noEmit",
     "test": "jest",
     "test:watch": "jest --watch",
@@ -31,6 +36,7 @@
   },
   "dependencies": {
     "@browserbasehq/stagehand": "^3.0.8",
+    "@larksuiteoapi/node-sdk": "^1.59.0",
     "@mozilla/readability": "^0.6.0",
     "dotenv": "^16.6.1",
     "jsdom": "^22.1.0",

@@ -1,0 +1,17 @@
+[Unit]
+Description=EvoMap Sidecar (GEP-A2A)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/data/skills-platform
+EnvironmentFile=/data/skills-platform/configs/.env
+ExecStart=/usr/bin/env node scripts/evomap/sidecar.mjs --loop
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

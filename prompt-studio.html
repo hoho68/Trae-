@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>提示词工作台 — 致盛出海</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f1117; color: #e2e8f0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+/* Nav */
+.topnav { flex-shrink: 0; display: flex; align-items: center; background: #1a1d2e; border-bottom: 1px solid #2d3148; padding: 0 24px; height: 52px; }
+.nav-brand { font-size: 15px; font-weight: 700; color: #a78bfa; margin-right: 32px; letter-spacing: .5px; }
+.nav-link { color: #94a3b8; text-decoration: none; font-size: 13px; padding: 0 14px; height: 52px; display: flex; align-items: center; border-bottom: 2px solid transparent; transition: all .2s; }
+.nav-link:hover { color: #e2e8f0; }
+.nav-link.active { color: #a78bfa; border-bottom-color: #a78bfa; }
+
+/* 3-column workspace */
+.workspace { flex: 1; display: grid; grid-template-columns: 280px 1fr 300px; overflow: hidden; }
+
+/* Column common */
+.col { display: flex; flex-direction: column; overflow: hidden; border-right: 1px solid #2d3148; }
+.col:last-child { border-right: none; }
+.col-header { flex-shrink: 0; padding: 14px 16px; border-bottom: 1px solid #2d3148; background: #13151f; }
+.col-title { font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+.col-body { flex: 1; overflow-y: auto; padding: 12px; }
+
+/* ── LEFT COLUMN: Params ── */
+.section { margin-bottom: 14px; }
+.section-label { font-size: 11px; font-weight: 600; color: #475569; margin-bottom: 6px; letter-spacing: .5px; text-transform: uppercase; }
+.field { margin-bottom: 8px; }
+.field label { display: block; font-size: 11px; color: #64748b; margin-bottom: 3px; }
+.field input, .field textarea, .field select {
+  width: 100%; background: #0f1117; border: 1px solid #2d3148; border-radius: 7px;
+  color: #e2e8f0; padding: 7px 9px; font-size: 12px; font-family: inherit;
+}
+.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: #7c3aed; }
+.field textarea { resize: vertical; }
+
+/* Preset pills */
+.preset-grid { display: flex; flex-wrap: wrap; gap: 5px; }
+.pill { font-size: 11px; padding: 3px 9px; border-radius: 12px; border: 1px solid #2d3148; color: #94a3b8; cursor: pointer; transition: all .15s; }
+.pill:hover { border-color: #7c3aed; color: #a78bfa; }
+.pill.active { background: #2d1f6e; border-color: #7c3aed; color: #a78bfa; }
+
+/* Mode tabs */
+.tabs { display: flex; gap: 0; border: 1px solid #2d3148; border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+.tab { flex: 1; padding: 6px 0; text-align: center; font-size: 12px; color: #64748b; cursor: pointer; background: #0f1117; border: none; transition: all .15s; }
+.tab.active { background: #7c3aed; color: #fff; }
+
+/* Project selector */
+.proj-select-row { display: flex; gap: 6px; align-items: center; }
+.proj-select-row select { flex: 1; background: #0f1117; border: 1px solid #2d3148; border-radius: 7px; color: #e2e8f0; padding: 6px 8px; font-size: 12px; }
+.btn-sm { padding: 5px 10px; border-radius: 6px; border: none; font-size: 12px; font-weight: 500; cursor: pointer; }
+.btn-primary-sm { background: #7c3aed; color: #fff; }
+.btn-primary-sm:hover { background: #6d28d9; }
+.btn-outline-sm { background: transparent; border: 1px solid #2d3148; color: #94a3b8; }
+.btn-outline-sm:hover { border-color: #7c3aed; color: #a78bfa; }
+
+/* Generate button */
+.btn-generate { width: 100%; padding: 10px; border-radius: 9px; border: none; background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px; transition: opacity .2s; }
+.btn-generate:hover { opacity: .9; }
+.btn-generate:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ── CENTER COLUMN: Editor ── */
+.mode-badge { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 10px; background: #2d1f6e; color: #a78bfa; margin-left: 8px; vertical-align: middle; }
+.prompt-editor {
+  width: 100%; flex: 1; background: #0f1117; border: 1px solid #2d3148; border-radius: 9px;
+  color: #e2e8f0; padding: 12px; font-size: 13px; font-family: 'Cascadia Code', 'Consolas', monospace;
+  resize: none; line-height: 1.7; min-height: 180px;
+}
+.prompt-editor:focus { outline: none; border-color: #7c3aed; }
+.center-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.btn-action { padding: 6px 14px; border-radius: 7px; border: 1px solid #2d3148; background: transparent; color: #94a3b8; font-size: 12px; cursor: pointer; transition: all .15s; }
+.btn-action:hover { border-color: #7c3aed; color: #a78bfa; }
+.btn-action.highlight { border-color: #7c3aed; background: #2d1f6e; color: #a78bfa; }
+
+/* Six-prism breakdown */
+.prism-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.prism-cell { background: #0f1117; border: 1px solid #2d3148; border-radius: 8px; padding: 9px; }
+.prism-cell-title { font-size: 10px; font-weight: 600; color: #64748b; margin-bottom: 4px; letter-spacing: .5px; }
+.prism-cell textarea { width: 100%; background: transparent; border: none; color: #e2e8f0; font-size: 11px; font-family: inherit; resize: none; outline: none; line-height: 1.5; }
+
+/* Rating */
+.rating-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.stars { display: flex; gap: 4px; }
+.star { font-size: 20px; cursor: pointer; color: #2d3148; transition: color .1s; }
+.star.lit { color: #f59e0b; }
+
+/* ── RIGHT COLUMN: Knowledge refs ── */
+.kb-search { display: flex; gap: 6px; margin-bottom: 10px; }
+.kb-search input { flex: 1; background: #0f1117; border: 1px solid #2d3148; border-radius: 7px; color: #e2e8f0; padding: 6px 9px; font-size: 12px; }
+.kb-search input:focus { outline: none; border-color: #7c3aed; }
+.kb-item { background: #0f1117; border: 1px solid #2d3148; border-radius: 8px; padding: 10px; margin-bottom: 8px; cursor: pointer; transition: all .15s; }
+.kb-item:hover { border-color: #7c3aed; }
+.kb-item-type { font-size: 10px; color: #64748b; margin-bottom: 4px; }
+.kb-item-text { font-size: 11px; color: #94a3b8; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.kb-item-tags { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+.kb-tag { font-size: 10px; background: #1e293b; border: 1px solid #334155; color: #64748b; padding: 1px 6px; border-radius: 4px; }
+.kb-item-rating { font-size: 10px; color: #f59e0b; margin-top: 4px; }
+.apply-btn { font-size: 10px; padding: 2px 8px; border-radius: 5px; background: #2d1f6e; color: #a78bfa; border: 1px solid #7c3aed; cursor: pointer; float: right; }
+
+/* Spinner */
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #7c3aed; border-top-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; vertical-align: middle; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Toast */
+.toast { position: fixed; bottom: 24px; right: 24px; background: #1e2035; border: 1px solid #2d3148; color: #e2e8f0; padding: 10px 16px; border-radius: 8px; font-size: 13px; z-index: 200; transform: translateY(80px); opacity: 0; transition: all .3s; }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { border-color: #166534; color: #86efac; }
+.toast.error { border-color: #7f1d1d; color: #fca5a5; }
+
+.empty-small { font-size: 12px; color: #475569; text-align: center; padding: 20px 0; }
+
+/* Char badge */
+.char-badge { display: inline-block; font-size: 11px; background: #2d1f6e; color: #a78bfa; border: 1px solid #7c3aed; padding: 2px 8px; border-radius: 10px; margin: 2px; cursor: pointer; }
+.char-badge:hover { opacity: .8; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="nav-brand">致盛出海</span>
+  <a href="/dashboard" class="nav-link">技能测试</a>
+  <a href="/projects" class="nav-link">项目资产</a>
+  <a href="/prompt-studio" class="nav-link active">提示词工作台</a>
+  <a href="/knowledge" class="nav-link">知识库</a>
+  <a href="/learning" class="nav-link">学习中心</a>
+</nav>
+
+<div class="workspace">
+
+  <!-- ── LEFT: Parameters ── -->
+  <div class="col">
+    <div class="col-header">
+      <div class="col-title">参数设置</div>
+    </div>
+    <div class="col-body">
+
+      <!-- Mode switch -->
+      <div class="tabs">
+        <button class="tab active" id="tabImg" onclick="setMode('image')">🖼 图片提示词</button>
+        <button class="tab" id="tabVid" onclick="setMode('video')">🎬 视频提示词</button>
+      </div>
+
+      <!-- Project context -->
+      <div class="section">
+        <div class="section-label">项目 &amp; 角色</div>
+        <div class="proj-select-row">
+          <select id="projSelect" onchange="onProjectChange()">
+            <option value="">— 不关联项目 —</option>
+          </select>
+          <button class="btn-outline-sm btn-sm" onclick="loadProjects()">↻</button>
+        </div>
+        <div id="charBadges" style="margin-top:6px;"></div>
+      </div>
+
+      <!-- Common fields -->
+      <div class="section">
+        <div class="section-label">主题描述</div>
+        <div class="field">
+          <label>核心主题</label>
+          <textarea id="pSubject" rows="2" placeholder="场景、事件或人物动作..."></textarea>
+        </div>
+      </div>
+
+      <!-- Style -->
+      <div class="section">
+        <div class="section-label">风格 Style</div>
+        <div class="preset-grid" id="stylePills"></div>
+      </div>
+
+      <!-- Lighting -->
+      <div class="section">
+        <div class="section-label">光影 Lighting</div>
+        <div class="preset-grid" id="lightingPills"></div>
+      </div>
+
+      <!-- Image-specific -->
+      <div id="imgParams">
+        <div class="section">
+          <div class="section-label">构图 Composition</div>
+          <div class="field">
+            <select id="pComposition">
+              <option value="">— 选择构图 —</option>
+              <option>close-up portrait</option>
+              <option>medium shot</option>
+              <option>full body shot</option>
+              <option>wide establishing shot</option>
+              <option>rule of thirds</option>
+              <option>symmetrical composition</option>
+              <option>low angle</option>
+              <option>bird's eye view</option>
+            </select>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-label">画面质量</div>
+          <div class="preset-grid" id="qualityPills">
+            <span class="pill" onclick="togglePill(this)">8K</span>
+            <span class="pill" onclick="togglePill(this)">ultra detailed</span>
+            <span class="pill" onclick="togglePill(this)">photorealistic</span>
+            <span class="pill" onclick="togglePill(this)">cinematic</span>
+            <span class="pill" onclick="togglePill(this)">sharp focus</span>
+            <span class="pill" onclick="togglePill(this)">RAW photo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video-specific: Six-Prism -->
+      <div id="vidParams" style="display:none;">
+        <div class="section">
+          <div class="section-label">运镜 Shot (S)</div>
+          <div class="preset-grid" id="shotPills"></div>
+        </div>
+        <div class="section">
+          <div class="section-label">时间线 Timeline (T)</div>
+          <div class="field">
+            <select id="pTimeline">
+              <option value="">— 选择时间流动 —</option>
+              <option value="real-time">实时 real-time</option>
+              <option value="slow motion">慢动作 slow motion</option>
+              <option value="time-lapse">延时 time-lapse</option>
+              <option value="fast cut">快切 fast cut</option>
+            </select>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-label">物理效果 Physics (P)</div>
+          <div class="preset-grid">
+            <span class="pill" onclick="togglePill(this)">wind effect</span>
+            <span class="pill" onclick="togglePill(this)">rain drops</span>
+            <span class="pill" onclick="togglePill(this)">fabric motion</span>
+            <span class="pill" onclick="togglePill(this)">smoke</span>
+            <span class="pill" onclick="togglePill(this)">particle effect</span>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-label">剪辑节奏 Editing (E)</div>
+          <div class="field">
+            <select id="pEditing">
+              <option value="">— 选择节奏 —</option>
+              <option value="smooth transition">流畅过渡</option>
+              <option value="cross dissolve">叠化转场</option>
+              <option value="hard cut">硬切</option>
+              <option value="match cut">匹配剪辑</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Negative prompt -->
+      <div class="section">
+        <div class="section-label">负面提示词</div>
+        <div class="field">
+          <textarea id="pNegative" rows="2" placeholder="blurry, ugly, low quality, watermark..."></textarea>
+        </div>
+      </div>
+
+      <button class="btn-generate" onclick="generatePrompt()" id="genBtn">✨ 生成提示词</button>
+    </div>
+  </div>
+
+  <!-- ── CENTER: Editor ── -->
+  <div class="col">
+    <div class="col-header" style="display:flex;align-items:center;justify-content:space-between;">
+      <div class="col-title">
+        提示词编辑器
+        <span class="mode-badge" id="modeBadge">图片</span>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="btn-action" onclick="copyPrompt()">复制</button>
+        <button class="btn-action highlight" onclick="saveToKnowledge()">⭐ 加入知识库</button>
+      </div>
+    </div>
+    <div class="col-body" style="display:flex;flex-direction:column;gap:0;">
+      <!-- Main prompt textarea -->
+      <div style="flex:1;">
+        <textarea class="prompt-editor" id="promptEditor" rows="8" placeholder="在左侧设置参数后点击「生成提示词」，或直接在此编辑..."></textarea>
+        <div class="center-actions">
+          <button class="btn-action" onclick="optimizePrompt()">AI 优化</button>
+          <button class="btn-action" onclick="translatePrompt()">中→英</button>
+          <button class="btn-action" onclick="expandPrompt()">AI 扩写</button>
+          <button class="btn-action" onclick="clearPrompt()">清空</button>
+        </div>
+      </div>
+
+      <!-- Six-prism breakdown (video mode) -->
+      <div id="prismBreakdown" style="margin-top:14px;display:none;">
+        <div style="font-size:11px;font-weight:600;color:#64748b;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;">六棱镜维度拆解</div>
+        <div class="prism-grid">
+          <div class="prism-cell"><div class="prism-cell-title">C 角色 Character</div><textarea id="pc" rows="2" placeholder="人物描述..."></textarea></div>
+          <div class="prism-cell"><div class="prism-cell-title">S 运镜 Shot</div><textarea id="ps" rows="2" placeholder="镜头运动..."></textarea></div>
+          <div class="prism-cell"><div class="prism-cell-title">P 物理 Physics</div><textarea id="pp" rows="2" placeholder="物理效果..."></textarea></div>
+          <div class="prism-cell"><div class="prism-cell-title">T 时间 Timeline</div><textarea id="pt" rows="2" placeholder="时间流动..."></textarea></div>
+          <div class="prism-cell"><div class="prism-cell-title">E 剪辑 Editing</div><textarea id="pe" rows="2" placeholder="剪辑节奏..."></textarea></div>
+          <div class="prism-cell"><div class="prism-cell-title">A 光影 Atmosphere</div><textarea id="pa" rows="2" placeholder="光影氛围..."></textarea></div>
+        </div>
+        <button class="btn-action" style="margin-top:8px;width:100%;" onclick="assembleFromPrism()">从六棱镜维度合并提示词</button>
+      </div>
+
+      <!-- Rating -->
+      <div style="margin-top:14px;padding:12px;background:#13151f;border:1px solid #2d3148;border-radius:9px;">
+        <div style="font-size:11px;font-weight:600;color:#64748b;margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px;">评分</div>
+        <div class="rating-row">
+          <div class="stars" id="stars">
+            <span class="star" onclick="setRating(1)">★</span>
+            <span class="star" onclick="setRating(2)">★</span>
+            <span class="star" onclick="setRating(3)">★</span>
+            <span class="star" onclick="setRating(4)">★</span>
+            <span class="star" onclick="setRating(5)">★</span>
+          </div>
+          <span id="ratingLabel" style="font-size:12px;color:#64748b;">未评分</span>
+        </div>
+        <div class="field" style="margin-top:8px;">
+          <label>知识库标签（逗号分隔）</label>
+          <input id="kbTags" placeholder="电影感, 夜景, 人像..." />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RIGHT: Knowledge refs ── -->
+  <div class="col">
+    <div class="col-header">
+      <div class="col-title">知识库参考</div>
+    </div>
+    <div class="col-body">
+      <div class="kb-search">
+        <input id="kbSearchInput" placeholder="搜索提示词..." oninput="searchKb()" />
+      </div>
+      <div id="kbList"><div class="empty-small">加载中...</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let mode = 'image';
+let currentRating = 0;
+let presets = { styles: [], lighting: [], shots: [] };
+let projects = [];
+let currentProject = null;
+let characters = [];
+let kbItems = [];
+
+// ── Init ──
+async function init() {
+  await Promise.all([loadPresets(), loadProjects(), loadKb()]);
+}
+
+async function loadPresets() {
+  try {
+    const [s, l, sh] = await Promise.all([
+      fetch('/data/presets?type=styles').then(r => r.json()),
+      fetch('/data/presets?type=lighting').then(r => r.json()),
+      fetch('/data/presets?type=shots').then(r => r.json())
+    ]);
+    presets.styles = s; presets.lighting = l; presets.shots = sh;
+    renderPills('stylePills', s, 'name');
+    renderPills('lightingPills', l, 'name');
+    renderPills('shotPills', sh, 'name');
+  } catch (e) { console.error(e); }
+}
+
+function renderPills(containerId, items, labelKey) {
+  document.getElementById(containerId).innerHTML = items.map(item =>
+    `<span class="pill" data-keywords="${item.keywords || ''}" onclick="togglePill(this)">${item[labelKey]}</span>`
+  ).join('');
+}
+
+async function loadProjects() {
+  try {
+    projects = await fetch('/data/projects').then(r => r.json());
+    const sel = document.getElementById('projSelect');
+    sel.innerHTML = '<option value="">— 不关联项目 —</option>' +
+      projects.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+  } catch (e) {}
+}
+
+async function onProjectChange() {
+  const id = document.getElementById('projSelect').value;
+  if (!id) { currentProject = null; characters = []; renderCharBadges(); return; }
+  currentProject = projects.find(p => p.id === id);
+  try {
+    characters = await fetch(`/data/projects/${id}/characters`).then(r => r.json());
+  } catch { characters = []; }
+  renderCharBadges();
+}
+
+function renderCharBadges() {
+  const el = document.getElementById('charBadges');
+  if (!characters.length) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div style="font-size:11px;color:#64748b;margin-bottom:4px;">点击角色注入角色描述</div>' +
+    characters.map(c => `<span class="char-badge" onclick="injectChar('${c.id}')">${c.name}</span>`).join('');
+}
+
+function injectChar(charId) {
+  const c = characters.find(ch => ch.id === charId);
+  if (!c) return;
+  const desc = [c.name, c.role, c.appearance, c.costume, c.expressions].filter(Boolean).join(', ');
+  const anchors = (c.anchors || []).join(', ');
+  const text = desc + (anchors ? ', ' + anchors : '');
+  const editor = document.getElementById('promptEditor');
+  const pos = editor.selectionStart;
+  editor.value = editor.value.slice(0, pos) + text + (pos ? ', ' : '') + editor.value.slice(pos);
+  showToast(`已注入角色「${c.name}」描述`, 'success');
+}
+
+// ── Preset pills toggle ──
+function togglePill(el) { el.classList.toggle('active'); }
+
+// ── Mode switch ──
+function setMode(m) {
+  mode = m;
+  document.getElementById('tabImg').classList.toggle('active', m === 'image');
+  document.getElementById('tabVid').classList.toggle('active', m === 'video');
+  document.getElementById('imgParams').style.display = m === 'image' ? '' : 'none';
+  document.getElementById('vidParams').style.display = m === 'video' ? '' : 'none';
+  document.getElementById('prismBreakdown').style.display = m === 'video' ? '' : 'none';
+  document.getElementById('modeBadge').textContent = m === 'image' ? '图片' : '视频';
+}
+
+// ── Generate prompt (local assembly) ──
+async function generatePrompt() {
+  const subject = document.getElementById('pSubject').value.trim();
+  if (!subject) { showToast('请先填写主题描述', 'error'); return; }
+
+  const btn = document.getElementById('genBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> 生成中...';
+
+  // Collect active pills keywords
+  const activePills = [...document.querySelectorAll('.pill.active')];
+  const styleKws = activePills.filter(p => p.closest('#stylePills')).map(p => p.dataset.keywords || p.textContent).filter(Boolean);
+  const lightKws = activePills.filter(p => p.closest('#lightingPills')).map(p => p.dataset.keywords || p.textContent).filter(Boolean);
+  const shotKws = activePills.filter(p => p.closest('#shotPills')).map(p => p.dataset.keywords || p.textContent).filter(Boolean);
+  const qualKws = activePills.filter(p => p.closest('#qualityPills')).map(p => p.textContent).filter(Boolean);
+  const physKws = activePills.filter(p => !p.closest('#stylePills') && !p.closest('#lightingPills') && !p.closest('#shotPills') && !p.closest('#qualityPills')).map(p => p.textContent);
+
+  let parts = [];
+
+  if (mode === 'image') {
+    const composition = document.getElementById('pComposition').value;
+    const negative = document.getElementById('pNegative').value.trim();
+
+    parts = [
+      subject,
+      ...styleKws,
+      ...lightKws,
+      composition,
+      ...qualKws,
+      'masterpiece'
+    ].filter(Boolean);
+
+    let prompt = parts.join(', ');
+    if (negative) prompt += '\n\nNegative prompt: ' + negative;
+    document.getElementById('promptEditor').value = prompt;
+
+  } else {
+    // Video: six-prism
+    const timeline = document.getElementById('pTimeline').value;
+    const editing = document.getElementById('pEditing').value;
+
+    const C = characters.length ? characters.map(c => c.name + ' (' + (c.role || '') + ')').join('; ') : subject;
+    const S = shotKws.join(', ') || 'static shot';
+    const P = physKws.join(', ') || '';
+    const T = timeline || 'real-time';
+    const E = editing || 'smooth transition';
+    const A = lightKws.join(', ') || '';
+
+    // Fill prism breakdown cells
+    document.getElementById('pc').value = C;
+    document.getElementById('ps').value = S;
+    document.getElementById('pp').value = P;
+    document.getElementById('pt').value = T;
+    document.getElementById('pe').value = E;
+    document.getElementById('pa').value = A + (styleKws.length ? ', ' + styleKws.join(', ') : '');
+
+    parts = [
+      subject,
+      'Character: ' + C,
+      'Shot: ' + S,
+      P ? 'Physics: ' + P : '',
+      'Timeline: ' + T,
+      'Editing: ' + E,
+      A ? 'Atmosphere: ' + A : '',
+      ...styleKws,
+      'cinematic, masterpiece'
+    ].filter(Boolean);
+
+    document.getElementById('promptEditor').value = parts.join(', ');
+  }
+
+  btn.disabled = false; btn.textContent = '✨ 生成提示词';
+  showToast('提示词已生成', 'success');
+}
+
+function assembleFromPrism() {
+  const C = document.getElementById('pc').value.trim();
+  const S = document.getElementById('ps').value.trim();
+  const P = document.getElementById('pp').value.trim();
+  const T = document.getElementById('pt').value.trim();
+  const E = document.getElementById('pe').value.trim();
+  const A = document.getElementById('pa').value.trim();
+  const parts = [C, S&&'Shot: '+S, P&&'Physics: '+P, T&&'Timeline: '+T, E&&'Editing: '+E, A&&'Atmosphere: '+A].filter(Boolean);
+  document.getElementById('promptEditor').value = parts.join(', ');
+  showToast('已从六棱镜维度合并', 'success');
+}
+
+// ── AI operations (call skill API) ──
+async function optimizePrompt() {
+  const text = document.getElementById('promptEditor').value.trim();
+  if (!text) return showToast('请先生成或输入提示词', 'error');
+  try {
+    const r = await fetch('/api/invoke', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ skillId: 'content:summarize:default', params: { text: 'Optimize this AI image prompt for better results, output English only: ' + text } }) });
+    const d = await r.json();
+    if (d.output) document.getElementById('promptEditor').value = d.output;
+    showToast('已 AI 优化', 'success');
+  } catch { showToast('需要技能服务运行中', 'error'); }
+}
+
+async function translatePrompt() {
+  const text = document.getElementById('promptEditor').value.trim();
+  if (!text) return showToast('请先输入提示词', 'error');
+  try {
+    const r = await fetch('/api/invoke', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ skillId: 'content:summarize:default', params: { text: 'Translate the following Chinese text to English keywords suitable for AI image/video generation, output comma-separated English keywords only: ' + text } }) });
+    const d = await r.json();
+    if (d.output) document.getElementById('promptEditor').value = d.output;
+    showToast('已翻译为英文', 'success');
+  } catch { showToast('需要技能服务运行中', 'error'); }
+}
+
+async function expandPrompt() {
+  const text = document.getElementById('promptEditor').value.trim();
+  if (!text) return showToast('请先生成或输入提示词', 'error');
+  try {
+    const r = await fetch('/api/invoke', { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ skillId: 'content:description:generate', params: { topic: text } }) });
+    const d = await r.json();
+    if (d.output) document.getElementById('promptEditor').value = d.output;
+    showToast('已 AI 扩写', 'success');
+  } catch { showToast('需要技能服务运行中', 'error'); }
+}
+
+function clearPrompt() { document.getElementById('promptEditor').value = ''; }
+
+function copyPrompt() {
+  const text = document.getElementById('promptEditor').value;
+  if (!text) return showToast('没有内容可复制', 'error');
+  navigator.clipboard.writeText(text).then(() => showToast('已复制到剪贴板', 'success'));
+}
+
+// ── Rating ──
+function setRating(n) {
+  currentRating = n;
+  document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('lit', i < n));
+  document.getElementById('ratingLabel').textContent = ['', '很差', '一般', '不错', '优秀', '完美'][n];
+}
+
+// ── Save to knowledge ──
+async function saveToKnowledge() {
+  const prompt = document.getElementById('promptEditor').value.trim();
+  if (!prompt) return showToast('请先生成或输入提示词', 'error');
+  const tagsRaw = document.getElementById('kbTags').value.trim();
+  const tags = tagsRaw ? tagsRaw.split(',').map(t => t.trim()).filter(Boolean) : [];
+
+  try {
+    const r = await fetch('/data/knowledge', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        prompt,
+        type: mode,
+        tags,
+        rating: currentRating,
+        projectId: currentProject ? currentProject.id : null
+      })
+    });
+    if (!r.ok) throw new Error((await r.json()).error);
+    showToast('已存入知识库 ⭐', 'success');
+    await loadKb();
+  } catch (e) { showToast('保存失败: ' + e.message, 'error'); }
+}
+
+// ── Knowledge base ──
+async function loadKb() {
+  try {
+    kbItems = await fetch('/data/knowledge').then(r => r.json());
+    renderKb(kbItems);
+  } catch { document.getElementById('kbList').innerHTML = '<div class="empty-small">加载失败</div>'; }
+}
+
+function searchKb() {
+  const q = document.getElementById('kbSearchInput').value.toLowerCase();
+  const filtered = q ? kbItems.filter(i => i.prompt.toLowerCase().includes(q) || (i.tags||[]).some(t => t.toLowerCase().includes(q))) : kbItems;
+  renderKb(filtered);
+}
+
+function renderKb(items) {
+  const el = document.getElementById('kbList');
+  if (!items.length) { el.innerHTML = '<div class="empty-small">暂无知识库内容</div>'; return; }
+  el.innerHTML = items.slice(0, 30).map(item => `
+    <div class="kb-item" onclick="applyKb('${item.id}')">
+      <div class="kb-item-type">${{image:'🖼 图片', video:'🎬 视频', reference:'📚 参考'}[item.type] || item.type}</div>
+      <div class="kb-item-text">${item.prompt}</div>
+      ${item.tags && item.tags.length ? `<div class="kb-item-tags">${item.tags.map(t=>`<span class="kb-tag">${t}</span>`).join('')}</div>` : ''}
+      ${item.rating ? `<div class="kb-item-rating">${'★'.repeat(item.rating)}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function applyKb(id) {
+  const item = kbItems.find(i => i.id === id);
+  if (!item) return;
+  const editor = document.getElementById('promptEditor');
+  if (editor.value && !confirm('将覆盖当前编辑器内容，确定？')) return;
+  editor.value = item.prompt;
+  showToast('已引用知识库提示词', 'success');
+}
+
+// ── Toast ──
+let toastTimer;
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' ' + type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = 'toast'; }, 2800);
+}
+
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>技能测试中心 - Trae建设</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+    .header h1 { font-size: 32px; margin-bottom: 10px; }
+    .header p { font-size: 16px; opacity: 0.9; }
+    .content { padding: 40px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .skill-card {
+      border: 1px solid #e0e6ed;
+      border-radius: 8px;
+      padding: 20px;
+      background: #fafbfc;
+      transition: all 0.3s;
+    }
+    .skill-card:hover {
+      border-color: #667eea;
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+    }
+    .skill-id { font-family: monospace; color: #667eea; font-weight: bold; margin-bottom: 8px; }
+    .skill-name { font-size: 16px; font-weight: bold; color: #333; margin-bottom: 10px; }
+    .skill-info { font-size: 12px; color: #909399; margin-bottom: 12px; }
+    .skill-actions { display: flex; gap: 10px; }
+    .btn {
+      flex: 1;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .btn-primary { background: #667eea; color: white; }
+    .btn-primary:hover { background: #5568d3; }
+    .btn-secondary { background: #f0f0f0; color: #333; }
+    .btn-secondary:hover { background: #e0e0e0; }
+    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); }
+    .modal.show { display: flex; align-items: center; justify-content: center; }
+    .modal-content { background: white; border-radius: 12px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .modal-header { background: #667eea; color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .modal-close { background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+    .modal-body { padding: 20px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #333; }
+    .form-group textarea { width: 100%; padding: 10px; border: 1px solid #e0e6ed; border-radius: 6px; font-family: monospace; min-height: 100px; }
+    .result { background: #f5f7fa; border-left: 3px solid #667eea; padding: 15px; margin-top: 20px; border-radius: 6px; max-height: 300px; overflow-y: auto; font-family: monospace; font-size: 12px; }
+    .result.success { border-left-color: #52c41a; background: #f6ffed; }
+    .result.error { border-left-color: #f5222d; background: #fff1f0; }
+    .category-title { font-size: 20px; font-weight: bold; color: #333; margin: 30px 0 20px 0; padding-bottom: 10px; border-bottom: 3px solid #667eea; }
+    pre { background: #f5f7fa; padding: 12px; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚀 技能测试中心</h1>
+      <p>Trae建设 AI 技能调试平台 | 服务器: http://localhost:7788</p>
+    </div>
+    <div class="content" id="skillsContainer"></div>
+  </div>
+
+  <div id="testModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="testForm">
+          <div class="form-group">
+            <label for="paramsInput">参数 (JSON格式)</label>
+            <textarea id="paramsInput">{}</textarea>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <button type="button" class="btn btn-primary" onclick="invokeSkill()" style="flex: 1;">执行</button>
+            <button type="button" class="btn btn-secondary" onclick="closeModal()" style="flex: 1;">关闭</button>
+          </div>
+          <div id="resultContainer"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSkillId = '';
+    let skillsData = [];
+
+    async function loadSkills() {
+      try {
+        const response = await fetch('http://localhost:7788/skills');
+        skillsData = await response.json();
+        renderSkills();
+      } catch (e) {
+        console.error('Failed to load skills:', e);
+        document.getElementById('skillsContainer').innerHTML = '<div style="color: red; padding: 20px;">无法连接到服务器 (http://localhost:7788)</div>';
+      }
+    }
+
+    function renderSkills() {
+      const categories = {
+        '文本处理': [],
+        '数据处理': [],
+        '内容生成': [],
+        '集成': [],
+        '其他': []
+      };
+
+      for (const skill of skillsData) {
+        const id = skill.id;
+        if (id.startsWith('content:summarize') || id.startsWith('content:keyword') || id.startsWith('content:sentiment') || id.startsWith('content:classify')) {
+          categories['文本处理'].push(skill);
+        } else if (id.startsWith('data:')) {
+          categories['数据处理'].push(skill);
+        } else if (id.startsWith('content:title') || id.startsWith('content:description') || id.startsWith('content:seo') || id.startsWith('content:copywriting')) {
+          categories['内容生成'].push(skill);
+        } else if (id.startsWith('notify:') || id.startsWith('platform:')) {
+          categories['集成'].push(skill);
+        } else {
+          categories['其他'].push(skill);
+        }
+      }
+
+      let html = '';
+      for (const [category, skills] of Object.entries(categories)) {
+        if (skills.length === 0) continue;
+        html += '<h3 class="category-title">' + category + '</h3><div class="skill-grid">';
+        for (const skill of skills) {
+          html += '<div class="skill-card">' +
+            '<div class="skill-id">' + skill.id + '</div>' +
+            '<div class="skill-name">' + skill.name + '</div>' +
+            '<div class="skill-info">v' + skill.version + ' | ' + skill.provider + '</div>' +
+            '<div class="skill-actions">' +
+            '<button class="btn btn-primary" onclick="openModal(\'' + skill.id + '\', \'' + skill.name.replace(/'/g, "\\'") + '\')">测试</button>' +
+            '<button class="btn btn-secondary" onclick="copyText(\'' + skill.id + '\')">复制</button>' +
+            '</div></div>';
+        }
+        html += '</div>';
+      }
+      document.getElementById('skillsContainer').innerHTML = html;
+    }
+
+    function openModal(skillId, skillName) {
+      currentSkillId = skillId;
+      document.getElementById('modalTitle').textContent = '测试: ' + skillName;
+      document.getElementById('paramsInput').value = '{}';
+      document.getElementById('resultContainer').innerHTML = '';
+      document.getElementById('testModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('testModal').classList.remove('show');
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => alert('已复制: ' + text));
+    }
+
+    async function invokeSkill() {
+      const paramsText = document.getElementById('paramsInput').value.trim();
+      let params = {};
+
+      try {
+        params = paramsText ? JSON.parse(paramsText) : {};
+      } catch (e) {
+        showResult('参数格式错误: ' + e.message, false);
+        return;
+      }
+
+      document.getElementById('resultContainer').innerHTML = '<div style="padding: 10px;">执行中...</div>';
+
+      try {
+        const response = await fetch('http://localhost:7788/invoke', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: currentSkillId, params })
+        });
+
+        const result = await response.json();
+        const isSuccess = result.ok === true;
+        const html = '<div class="result ' + (isSuccess ? 'success' : 'error') + '">' +
+          '<strong>' + (isSuccess ? '✅ 执行成功' : '❌ 执行失败') + '</strong><br/>' +
+          '<pre>' + JSON.stringify(result, null, 2) + '</pre>' +
+          '</div>';
+        document.getElementById('resultContainer').innerHTML = html;
+      } catch (e) {
+        showResult('请求失败: ' + e.message, false);
+      }
+    }
+
+    function showResult(message, success) {
+      document.getElementById('resultContainer').innerHTML = '<div class="result ' + (success ? 'success' : 'error') + '">' + message + '</div>';
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('testModal');
+      if (event.target == modal) {
+        closeModal();
+      }
+    }
+
+    // 加载技能
+    loadSkills();
+  </script>
+</body>
+</html>

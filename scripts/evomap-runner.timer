@@ -1,0 +1,10 @@
+[Unit]
+Description=EvoMap Runner Schedule
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=4h
+Unit=evomap-runner.service
+
+[Install]
+WantedBy=timers.target

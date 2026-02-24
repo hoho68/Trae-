@@ -12,5 +12,33 @@
     "noImplicitAny": false,
     "skipLibCheck": true
   },
+  "references": [
+    { "path": "../core" },
+    { "path": "../integrations/harmony-hvigor" },
+    { "path": "../integrations/mcp-client" },
+    { "path": "../integrations/feishu" },
+    { "path": "../integrations/wechat" },
+    { "path": "../integrations/webhook" },
+    { "path": "../platforms/douyin-search" },
+    { "path": "../platforms/douyin-extract" },
+    { "path": "../platforms/douyin-publish" },
+    { "path": "../platforms/wechat-search" },
+    { "path": "../platforms/wechat-extract" },
+    { "path": "../platforms/wechat-publish" },
+    { "path": "../processing/rewrite" },
+    { "path": "../processing/summarize" },
+    { "path": "../processing/keyword" },
+    { "path": "../processing/sentiment" },
+    { "path": "../processing/classify" },
+    { "path": "../data/convert" },
+    { "path": "../data/validate" },
+    { "path": "../data/aggregate" },
+    { "path": "../data/report" },
+    { "path": "../content/title" },
+    { "path": "../content/description" },
+    { "path": "../content/seo" },
+    { "path": "../content/copywriting" },
+    { "path": "../analytics/metrics" }
+  ],
   "include": ["src"]
 }

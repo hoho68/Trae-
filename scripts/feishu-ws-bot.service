@@ -1,0 +1,17 @@
+[Unit]
+Description=Feishu WS Bot
+After=network-online.target skills-server.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/data/skills-platform
+EnvironmentFile=/data/skills-platform/configs/.env
+ExecStart=/usr/bin/env node packages/server/dist/feishu-ws.js
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
